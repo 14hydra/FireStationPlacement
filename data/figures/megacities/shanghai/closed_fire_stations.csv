@@ -1,11 +1,11 @@
 candidate_id,site_name,layer,lon,lat,is_existing,borough,n_pumps_baseline
-14,Shanghai Station 15,existing_fire_station,121.20833349767491,31.186172897936757,True,,1
-23,Shanghai Station 24,existing_fire_station,121.21210100816135,31.174821116175025,True,,1
+4,Shanghai Station 5,existing_fire_station,121.58110076892643,31.061806478646904,True,,1
+11,Shanghai Station 12,existing_fire_station,121.29073695898953,31.324999891078917,True,,1
+30,Shanghai Station 31,existing_fire_station,121.22747408630693,31.198752092763833,True,,1
 32,Shanghai Station 33,existing_fire_station,121.26577676911884,31.12674053932162,True,,1
-33,Shanghai Station 34,existing_fire_station,121.6662727232586,31.420219471804256,True,,1
 39,Shanghai Station 40,existing_fire_station,121.2077586025268,31.13484327034675,True,,1
-47,Shanghai Station 48,existing_fire_station,121.66699433475029,31.301308845691175,True,,1
-52,Shanghai Station 53,existing_fire_station,121.35984359940264,31.370904522767944,True,,1
-60,Shanghai Station 61,existing_fire_station,121.33846684444494,31.10179548234907,True,,1
-63,Shanghai Station 64,existing_fire_station,121.2522427774608,31.173284301178875,True,,1
+45,Shanghai Station 46,existing_fire_station,121.27330675239932,31.23333966516284,True,,1
+48,Shanghai Station 49,existing_fire_station,121.39452492547032,31.411433032629475,True,,1
+49,Shanghai Station 50,existing_fire_station,121.73409825068538,31.244699268036765,True,,1
 66,Shanghai Station 67,existing_fire_station,121.30951018454728,31.391390602414624,True,,1
+73,Shanghai Station 74,existing_fire_station,121.7032595243409,31.07264070629933,True,,1

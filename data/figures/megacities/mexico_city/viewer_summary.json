@@ -22,7 +22,7 @@
     "alpha": 1.0,
     "solver_kind": "genetic",
     "response_model": "nearest engine free",
-    "scorer": "kolesar",
+    "scorer": "kolesar_pdf_p80",
     "demand_years": [],
     "eval_years": [],
     "use_busy": false,
@@ -40,22 +40,22 @@
     "plan": {
       "label": "plan_replace",
       "n_posts": 70,
-      "expected_response_s": 259.2,
-      "median_response_s": 271.6,
-      "p90_response_s": 352.4,
-      "cvar90_response_s": 381.9,
-      "worst_cell_response_s": 466.7,
+      "expected_response_s": 311.1,
+      "median_response_s": 323.9,
+      "p90_response_s": 421.5,
+      "cvar90_response_s": 457.9,
+      "worst_cell_response_s": 562.8,
       "coverage_share_within_threshold": 1.0,
-      "area_mean_response_s": 276.8,
+      "area_mean_response_s": 332.1,
       "areas_over_threshold_share": 0.0,
       "threshold_s": 600.0,
       "demand_cells": 190,
       "areas_with_demand": 190,
-      "objective_value": 259.2048110767186,
+      "objective_value": 311.06602868373085,
       "lfb_first_engine": {
-        "mean_s": 259.2048110767186,
-        "p90_s": 352.45279053002207,
-        "share_within_6min": 0.9234961368653422,
+        "mean_s": 311.06602868373085,
+        "p90_s": 421.5303467539095,
+        "share_within_6min": 0.7339955849889624,
         "share_within_10min": 1.0,
         "meets_avg_6": true,
         "meets_90pct_10": true,
@@ -67,22 +67,22 @@
       "current_fire_stations": {
         "label": "current_fire_stations",
         "n_posts": 70,
-        "expected_response_s": 293.1,
-        "median_response_s": 284.9,
-        "p90_response_s": 386.5,
-        "cvar90_response_s": 434.5,
-        "worst_cell_response_s": 512.8,
-        "coverage_share_within_threshold": 1.0,
-        "area_mean_response_s": 300.9,
-        "areas_over_threshold_share": 0.0,
+        "expected_response_s": 352.0,
+        "median_response_s": 340.4,
+        "p90_response_s": 463.6,
+        "cvar90_response_s": 523.0,
+        "worst_cell_response_s": 619.7,
+        "coverage_share_within_threshold": 0.9869,
+        "area_mean_response_s": 361.4,
+        "areas_over_threshold_share": 0.0158,
         "threshold_s": 600.0,
         "demand_cells": 190,
         "areas_with_demand": 190,
         "lfb_first_engine": {
-          "mean_s": 293.09544719953817,
-          "p90_s": 387.1697584364598,
-          "share_within_6min": 0.8483029801324503,
-          "share_within_10min": 1.0,
+          "mean_s": 351.9765906213817,
+          "p90_s": 464.4474870646986,
+          "share_within_6min": 0.6142384105960265,
+          "share_within_10min": 0.98689293598234,
           "meets_avg_6": true,
           "meets_90pct_10": true,
           "passes": true
@@ -92,22 +92,22 @@
       "random_replace": {
         "label": "random_replace",
         "n_posts": 70,
-        "expected_response_s": 279.6,
-        "median_response_s": 283.2,
-        "p90_response_s": 386.6,
-        "cvar90_response_s": 426.7,
-        "worst_cell_response_s": 512.8,
-        "coverage_share_within_threshold": 1.0,
-        "area_mean_response_s": 292.2,
-        "areas_over_threshold_share": 0.0,
+        "expected_response_s": 335.6,
+        "median_response_s": 338.4,
+        "p90_response_s": 463.7,
+        "cvar90_response_s": 513.3,
+        "worst_cell_response_s": 619.7,
+        "coverage_share_within_threshold": 0.9955,
+        "area_mean_response_s": 350.6,
+        "areas_over_threshold_share": 0.0105,
         "threshold_s": 600.0,
         "demand_cells": 190,
         "areas_with_demand": 190,
         "lfb_first_engine": {
-          "mean_s": 279.649310441723,
-          "p90_s": 387.1697584364598,
-          "share_within_6min": 0.83719646799117,
-          "share_within_10min": 1.0,
+          "mean_s": 335.5745386276758,
+          "p90_s": 464.4474870646986,
+          "share_within_6min": 0.639417770419426,
+          "share_within_10min": 0.9955160044150111,
           "meets_avg_6": true,
           "meets_90pct_10": true,
           "passes": true
@@ -115,9 +115,9 @@
       }
     },
     "eval": null,
-    "delta_vs_current_s": -33.9,
+    "delta_vs_current_s": -40.9,
     "travel": {
-      "scorer": "kolesar",
+      "scorer": "kolesar_pdf_p80",
       "surrogate_speed_kph": 28.0,
       "kolesar": {
         "a": 15.846,
@@ -125,6 +125,12 @@
         "c": 145.697,
         "e": 71.783,
         "breakpoint_km": 1.913
+      },
+      "pdf_transfer": {
+        "path": "/Users/sarpakalin/git/EMVRouteOptimization/data/processed/models/street_pdf_transfer.joblib",
+        "statistic": "p80",
+        "rush_mix": 0.25,
+        "mean_scale": 1.105626769872583
       },
       "kolesar_fit": {
         "source": "london_default",
@@ -148,27 +154,19 @@
     "busy_vs_ignoring_busy": null,
     "pump_moves": [
       {
-        "from": 1,
-        "to": 76,
-        "pumps": 1,
-        "km": 23.68,
-        "from_name": "Mexico City Station 2",
-        "to_name": "Demand cell 6"
-      },
-      {
-        "from": 5,
-        "to": 123,
-        "pumps": 1,
-        "km": 18.99,
-        "from_name": "Mexico City Station 6",
-        "to_name": "Demand cell 87"
-      },
-      {
         "from": 9,
+        "to": 72,
+        "pumps": 1,
+        "km": 17.32,
+        "from_name": "Mexico City Station 10",
+        "to_name": "Demand cell 2"
+      },
+      {
+        "from": 10,
         "to": 93,
         "pumps": 1,
-        "km": 13.96,
-        "from_name": "Mexico City Station 10",
+        "km": 19.62,
+        "from_name": "Mexico City Station 11",
         "to_name": "Demand cell 23"
       },
       {
@@ -180,20 +178,12 @@
         "to_name": "Demand cell 5"
       },
       {
-        "from": 19,
-        "to": 72,
+        "from": 15,
+        "to": 74,
         "pumps": 1,
-        "km": 16.19,
-        "from_name": "Mexico City Station 20",
-        "to_name": "Demand cell 2"
-      },
-      {
-        "from": 23,
-        "to": 71,
-        "pumps": 1,
-        "km": 10.54,
-        "from_name": "Mexico City Station 24",
-        "to_name": "Demand cell 1"
+        "km": 14.27,
+        "from_name": "Mexico City Station 16",
+        "to_name": "Demand cell 4"
       },
       {
         "from": 27,
@@ -204,28 +194,44 @@
         "to_name": "Demand cell 124"
       },
       {
-        "from": 40,
-        "to": 88,
+        "from": 36,
+        "to": 76,
         "pumps": 1,
-        "km": 27.57,
-        "from_name": "Mexico City Station 41",
-        "to_name": "Demand cell 18"
+        "km": 17.55,
+        "from_name": "Mexico City Station 37",
+        "to_name": "Demand cell 6"
       },
       {
-        "from": 47,
+        "from": 42,
         "to": 77,
         "pumps": 1,
-        "km": 2.79,
-        "from_name": "Mexico City Station 48",
+        "km": 15.18,
+        "from_name": "Mexico City Station 43",
         "to_name": "Demand cell 7"
       },
       {
-        "from": 52,
-        "to": 74,
+        "from": 46,
+        "to": 123,
         "pumps": 1,
-        "km": 11.59,
-        "from_name": "Mexico City Station 53",
-        "to_name": "Demand cell 4"
+        "km": 16.42,
+        "from_name": "Mexico City Station 47",
+        "to_name": "Demand cell 87"
+      },
+      {
+        "from": 50,
+        "to": 71,
+        "pumps": 1,
+        "km": 13.22,
+        "from_name": "Mexico City Station 51",
+        "to_name": "Demand cell 1"
+      },
+      {
+        "from": 64,
+        "to": 88,
+        "pumps": 1,
+        "km": 19.06,
+        "from_name": "Mexico City Station 65",
+        "to_name": "Demand cell 18"
       }
     ],
     "street_refinement": null,
@@ -233,8 +239,8 @@
       "keep_slowest": true,
       "keep_average": true,
       "keep_boroughs": null,
-      "today_mean_s": 293.1,
-      "today_slowest10_s": 434.54
+      "today_mean_s": 351.98,
+      "today_slowest10_s": 523.0
     },
     "expand_pumps": "move",
     "replace_r": 10,
@@ -242,10 +248,10 @@
     "solver": {
       "solver": "genetic algorithm",
       "optimal": null,
-      "objective_value": 259.2048,
-      "generations": 106,
-      "evaluations": 8560,
-      "solve_s": 0.9,
+      "objective_value": 311.066,
+      "generations": 127,
+      "evaluations": 10240,
+      "solve_s": 1.11,
       "params": {
         "population": 80,
         "max_generations": 400,
@@ -260,33 +266,36 @@
         "feasible": true
       },
       "history_every_10": [
-        273.601,
-        261.198,
-        259.365,
-        259.205,
-        259.205,
-        259.205,
-        259.205,
-        259.205,
-        259.205,
-        259.205,
-        259.205
+        328.092,
+        314.32,
+        312.065,
+        311.154,
+        311.154,
+        311.066,
+        311.066,
+        311.066,
+        311.066,
+        311.066,
+        311.066,
+        311.066,
+        311.066
       ]
     },
-    "honesty": "Response = predicted drive + station turnout (LFB attendance is mobilise->arrive; travel-only scoring was wrong). Judged on LFB first-engine KPIs: mean <= 6 min, > 90% within 10 min. Drive comes from the chosen scorer (kolesar). Turnout: default (existing stations), 60 s for new sites. Discrete candidates (existing houses + demand centroids); house sites are OpenStreetMap station buildings. No land, zoning or staffing constraints. Station size (n_pumps) defaults from LFB two-pump inference (~40 stations with a second appliance). resize mode reallocates a fixed pump budget under a capacity-scaled busy model; other modes keep baseline pumps unless overridden. Busy blend applies when use_busy=True or mode=resize (location optimisation still uses nearest engine).",
+    "honesty": "Response = predicted drive + station turnout (LFB attendance is mobilise->arrive; travel-only scoring was wrong). Judged on LFB first-engine KPIs: mean <= 6 min, > 90% within 10 min. Drive comes from the chosen scorer (kolesar_pdf_p80). Turnout: default (existing stations), 60 s for new sites. Discrete candidates (existing houses + demand centroids); house sites are OpenStreetMap station buildings. No land, zoning or staffing constraints. Station size (n_pumps) defaults from LFB two-pump inference (~40 stations with a second appliance). resize mode reallocates a fixed pump budget under a capacity-scaled busy model; other modes keep baseline pumps unless overridden. Busy blend applies when use_busy=True or mode=resize (location optimisation still uses nearest engine).",
     "city_name": "Mexico City",
     "n_stations": 70,
-    "elapsed_s": 2.6,
+    "elapsed_s": 3.3,
     "demand": "population_proxy",
-    "average_s_today": 293.0954471995382,
-    "average_s_plan": 259.20481107671867,
-    "delta_s": -33.89063612281956,
-    "within_6min_today": 0.8483029801324504,
-    "within_6min_plan": 0.9234961368653423,
-    "within_10min_today": 1.0,
+    "travel_note": "kolesar_pdf_p80 multiplies crow-Kolesar drive times by London trip-spread 80th-percentile ratios (rush-aware blend) so placement prefers layouts that stay fast under realistic travel-time noise.",
+    "average_s_today": 351.97659062138166,
+    "average_s_plan": 311.0660286837308,
+    "delta_s": -40.91056193765088,
+    "within_6min_today": 0.6142384105960264,
+    "within_6min_plan": 0.7339955849889622,
+    "within_10min_today": 0.98689293598234,
     "within_10min_plan": 1.0,
     "pct_callweight_5s_faster": 21.750827814569536,
     "status": "ok"
   },
-  "caveat": "Population-proxy demand + Kolesar travel times; not validated on local fire records."
+  "caveat": "Population-proxy demand; travel times are crow-Kolesar scaled by a London trip-spread PDF for transfer reliability \u2014 not validated on local fire records."
 }

@@ -7,7 +7,7 @@
   "alpha": 1.0,
   "solver_kind": "genetic",
   "response_model": "nearest engine free",
-  "scorer": "kolesar",
+  "scorer": "kolesar_pdf_p80",
   "demand_years": [],
   "eval_years": [],
   "use_busy": false,
@@ -25,22 +25,22 @@
   "plan": {
     "label": "plan_replace",
     "n_posts": 70,
-    "expected_response_s": 244.9,
-    "median_response_s": 265.0,
-    "p90_response_s": 308.5,
-    "cvar90_response_s": 334.7,
-    "worst_cell_response_s": 404.5,
+    "expected_response_s": 294.2,
+    "median_response_s": 319.8,
+    "p90_response_s": 367.8,
+    "cvar90_response_s": 400.4,
+    "worst_cell_response_s": 485.9,
     "coverage_share_within_threshold": 1.0,
-    "area_mean_response_s": 259.6,
+    "area_mean_response_s": 311.8,
     "areas_over_threshold_share": 0.0,
     "threshold_s": 600.0,
     "demand_cells": 159,
     "areas_with_demand": 159,
-    "objective_value": 244.91738349539932,
+    "objective_value": 294.1886285822673,
     "lfb_first_engine": {
-      "mean_s": 244.91738349539932,
-      "p90_s": 309.5662051962794,
-      "share_within_6min": 0.9907002188183808,
+      "mean_s": 294.1886285822673,
+      "p90_s": 368.39544522742284,
+      "share_within_6min": 0.875,
       "share_within_10min": 1.0,
       "meets_avg_6": true,
       "meets_90pct_10": true,
@@ -52,21 +52,21 @@
     "current_fire_stations": {
       "label": "current_fire_stations",
       "n_posts": 70,
-      "expected_response_s": 275.5,
-      "median_response_s": 280.4,
-      "p90_response_s": 354.0,
-      "cvar90_response_s": 372.1,
-      "worst_cell_response_s": 411.9,
+      "expected_response_s": 330.9,
+      "median_response_s": 334.8,
+      "p90_response_s": 423.4,
+      "cvar90_response_s": 445.8,
+      "worst_cell_response_s": 495.0,
       "coverage_share_within_threshold": 1.0,
-      "area_mean_response_s": 281.0,
+      "area_mean_response_s": 337.5,
       "areas_over_threshold_share": 0.0,
       "threshold_s": 600.0,
       "demand_cells": 159,
       "areas_with_demand": 159,
       "lfb_first_engine": {
-        "mean_s": 275.53992562388896,
-        "p90_s": 354.1174039155243,
-        "share_within_6min": 0.9292943107221007,
+        "mean_s": 330.9383811696274,
+        "p90_s": 423.58814299986466,
+        "share_within_6min": 0.7057576586433261,
         "share_within_10min": 1.0,
         "meets_avg_6": true,
         "meets_90pct_10": true,
@@ -77,22 +77,22 @@
     "random_replace": {
       "label": "random_replace",
       "n_posts": 70,
-      "expected_response_s": 261.2,
-      "median_response_s": 278.0,
-      "p90_response_s": 351.3,
-      "cvar90_response_s": 379.0,
-      "worst_cell_response_s": 518.4,
-      "coverage_share_within_threshold": 1.0,
-      "area_mean_response_s": 273.7,
-      "areas_over_threshold_share": 0.0,
+      "expected_response_s": 313.5,
+      "median_response_s": 331.9,
+      "p90_response_s": 420.1,
+      "cvar90_response_s": 454.3,
+      "worst_cell_response_s": 626.6,
+      "coverage_share_within_threshold": 0.9996,
+      "area_mean_response_s": 328.6,
+      "areas_over_threshold_share": 0.0063,
       "threshold_s": 600.0,
       "demand_cells": 159,
       "areas_with_demand": 159,
       "lfb_first_engine": {
-        "mean_s": 261.1727707255024,
-        "p90_s": 351.40541774899805,
-        "share_within_6min": 0.9333971553610503,
-        "share_within_10min": 1.0,
+        "mean_s": 313.4675138585633,
+        "p90_s": 420.23558378030964,
+        "share_within_6min": 0.7523249452954048,
+        "share_within_10min": 0.999589715536105,
         "meets_avg_6": true,
         "meets_90pct_10": true,
         "passes": true
@@ -100,9 +100,9 @@
     }
   },
   "eval": null,
-  "delta_vs_current_s": -30.6,
+  "delta_vs_current_s": -36.7,
   "travel": {
-    "scorer": "kolesar",
+    "scorer": "kolesar_pdf_p80",
     "surrogate_speed_kph": 28.0,
     "kolesar": {
       "a": 15.846,
@@ -110,6 +110,12 @@
       "c": 145.697,
       "e": 71.783,
       "breakpoint_km": 1.913
+    },
+    "pdf_transfer": {
+      "path": "/Users/sarpakalin/git/EMVRouteOptimization/data/processed/models/street_pdf_transfer.joblib",
+      "statistic": "p80",
+      "rush_mix": 0.25,
+      "mean_scale": 1.1389067102226735
     },
     "kolesar_fit": {
       "source": "london_default",
@@ -133,28 +139,28 @@
   "busy_vs_ignoring_busy": null,
   "pump_moves": [
     {
-      "from": 0,
+      "from": 12,
+      "to": 78,
+      "pumps": 1,
+      "km": 11.87,
+      "from_name": "Dhaka Station 13",
+      "to_name": "Demand cell 8"
+    },
+    {
+      "from": 14,
       "to": 77,
       "pumps": 1,
-      "km": 7.42,
-      "from_name": "Dhaka Station 1",
+      "km": 8.67,
+      "from_name": "Dhaka Station 15",
       "to_name": "Demand cell 7"
     },
     {
-      "from": 12,
-      "to": 73,
+      "from": 27,
+      "to": 70,
       "pumps": 1,
-      "km": 14.76,
-      "from_name": "Dhaka Station 13",
-      "to_name": "Demand cell 3"
-    },
-    {
-      "from": 17,
-      "to": 78,
-      "pumps": 1,
-      "km": 12.32,
-      "from_name": "Dhaka Station 18",
-      "to_name": "Demand cell 8"
+      "km": 12.21,
+      "from_name": "Dhaka Station 28",
+      "to_name": "Demand cell 0"
     },
     {
       "from": 32,
@@ -163,6 +169,14 @@
       "km": 3.52,
       "from_name": "Dhaka Station 33",
       "to_name": "Demand cell 52"
+    },
+    {
+      "from": 34,
+      "to": 71,
+      "pumps": 1,
+      "km": 17.67,
+      "from_name": "Dhaka Station 35",
+      "to_name": "Demand cell 1"
     },
     {
       "from": 46,
@@ -174,18 +188,26 @@
     },
     {
       "from": 57,
-      "to": 70,
+      "to": 73,
       "pumps": 1,
-      "km": 13.16,
+      "km": 12.7,
       "from_name": "Dhaka Station 58",
-      "to_name": "Demand cell 0"
+      "to_name": "Demand cell 3"
     },
     {
       "from": 58,
+      "to": 87,
+      "pumps": 1,
+      "km": 6.81,
+      "from_name": "Dhaka Station 59",
+      "to_name": "Demand cell 17"
+    },
+    {
+      "from": 60,
       "to": 74,
       "pumps": 1,
-      "km": 8.33,
-      "from_name": "Dhaka Station 59",
+      "km": 12.42,
+      "from_name": "Dhaka Station 61",
       "to_name": "Demand cell 4"
     },
     {
@@ -195,22 +217,6 @@
       "km": 9.11,
       "from_name": "Dhaka Station 62",
       "to_name": "Demand cell 103"
-    },
-    {
-      "from": 65,
-      "to": 93,
-      "pumps": 1,
-      "km": 10.94,
-      "from_name": "Dhaka Station 66",
-      "to_name": "Demand cell 23"
-    },
-    {
-      "from": 66,
-      "to": 71,
-      "pumps": 1,
-      "km": 13.31,
-      "from_name": "Dhaka Station 67",
-      "to_name": "Demand cell 1"
     }
   ],
   "street_refinement": null,
@@ -218,8 +224,8 @@
     "keep_slowest": true,
     "keep_average": true,
     "keep_boroughs": null,
-    "today_mean_s": 275.54,
-    "today_slowest10_s": 372.07
+    "today_mean_s": 330.94,
+    "today_slowest10_s": 445.78
   },
   "expand_pumps": "move",
   "replace_r": 10,
@@ -227,10 +233,10 @@
   "solver": {
     "solver": "genetic algorithm",
     "optimal": null,
-    "objective_value": 244.9174,
-    "generations": 124,
-    "evaluations": 10000,
-    "solve_s": 1.05,
+    "objective_value": 294.1886,
+    "generations": 147,
+    "evaluations": 11840,
+    "solve_s": 1.44,
     "params": {
       "population": 80,
       "max_generations": 400,
@@ -245,24 +251,27 @@
       "feasible": true
     },
     "history_every_10": [
-      257.528,
-      247.008,
-      245.307,
-      244.979,
-      244.979,
-      244.917,
-      244.917,
-      244.917,
-      244.917,
-      244.917,
-      244.917,
-      244.917,
-      244.917
+      309.028,
+      296.565,
+      294.777,
+      294.336,
+      294.312,
+      294.24,
+      294.207,
+      294.189,
+      294.189,
+      294.189,
+      294.189,
+      294.189,
+      294.189,
+      294.189,
+      294.189
     ]
   },
-  "honesty": "Response = predicted drive + station turnout (LFB attendance is mobilise->arrive; travel-only scoring was wrong). Judged on LFB first-engine KPIs: mean <= 6 min, > 90% within 10 min. Drive comes from the chosen scorer (kolesar). Turnout: default (existing stations), 60 s for new sites. Discrete candidates (existing houses + demand centroids); house sites are OpenStreetMap station buildings. No land, zoning or staffing constraints. Station size (n_pumps) defaults from LFB two-pump inference (~40 stations with a second appliance). resize mode reallocates a fixed pump budget under a capacity-scaled busy model; other modes keep baseline pumps unless overridden. Busy blend applies when use_busy=True or mode=resize (location optimisation still uses nearest engine).",
+  "honesty": "Response = predicted drive + station turnout (LFB attendance is mobilise->arrive; travel-only scoring was wrong). Judged on LFB first-engine KPIs: mean <= 6 min, > 90% within 10 min. Drive comes from the chosen scorer (kolesar_pdf_p80). Turnout: default (existing stations), 60 s for new sites. Discrete candidates (existing houses + demand centroids); house sites are OpenStreetMap station buildings. No land, zoning or staffing constraints. Station size (n_pumps) defaults from LFB two-pump inference (~40 stations with a second appliance). resize mode reallocates a fixed pump budget under a capacity-scaled busy model; other modes keep baseline pumps unless overridden. Busy blend applies when use_busy=True or mode=resize (location optimisation still uses nearest engine).",
   "city_name": "Dhaka",
   "n_stations": 70,
-  "elapsed_s": 2.8,
-  "demand": "population_proxy"
+  "elapsed_s": 3.9,
+  "demand": "population_proxy",
+  "travel_note": "kolesar_pdf_p80 multiplies crow-Kolesar drive times by London trip-spread 80th-percentile ratios (rush-aware blend) so placement prefers layouts that stay fast under realistic travel-time noise."
 }

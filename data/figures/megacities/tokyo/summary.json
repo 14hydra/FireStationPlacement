@@ -7,14 +7,14 @@
   "alpha": 1.0,
   "solver_kind": "genetic",
   "response_model": "nearest engine free",
-  "scorer": "kolesar",
+  "scorer": "kolesar_pdf_p80",
   "demand_years": [],
   "eval_years": [],
   "use_busy": false,
   "n_existing_fire_stations": 84,
-  "n_candidates": 165,
-  "n_demand_cells": 323,
-  "n_incidents": 14784,
+  "n_candidates": 160,
+  "n_demand_cells": 321,
+  "n_incidents": 14754,
   "n_incidents_dropped_far": 0,
   "n_selected": 84,
   "n_closed": 10,
@@ -25,22 +25,22 @@
   "plan": {
     "label": "plan_replace",
     "n_posts": 84,
-    "expected_response_s": 277.6,
-    "median_response_s": 289.6,
-    "p90_response_s": 361.8,
-    "cvar90_response_s": 382.7,
-    "worst_cell_response_s": 496.8,
+    "expected_response_s": 338.5,
+    "median_response_s": 342.6,
+    "p90_response_s": 446.2,
+    "cvar90_response_s": 481.9,
+    "worst_cell_response_s": 592.1,
     "coverage_share_within_threshold": 1.0,
-    "area_mean_response_s": 289.6,
+    "area_mean_response_s": 354.7,
     "areas_over_threshold_share": 0.0,
     "threshold_s": 600.0,
-    "demand_cells": 323,
-    "areas_with_demand": 323,
-    "objective_value": 277.5995610421553,
+    "demand_cells": 321,
+    "areas_with_demand": 321,
+    "objective_value": 338.48816447379517,
     "lfb_first_engine": {
-      "mean_s": 277.5995610421553,
-      "p90_s": 362.28681820409304,
-      "share_within_6min": 0.8944805194805194,
+      "mean_s": 338.48816447379517,
+      "p90_s": 446.2938373615609,
+      "share_within_6min": 0.6438254032804663,
       "share_within_10min": 1.0,
       "meets_avg_6": true,
       "meets_90pct_10": true,
@@ -52,57 +52,57 @@
     "current_fire_stations": {
       "label": "current_fire_stations",
       "n_posts": 84,
-      "expected_response_s": 310.2,
-      "median_response_s": 302.9,
-      "p90_response_s": 420.1,
-      "cvar90_response_s": 460.4,
-      "worst_cell_response_s": 559.8,
-      "coverage_share_within_threshold": 1.0,
-      "area_mean_response_s": 316.1,
-      "areas_over_threshold_share": 0.0,
+      "expected_response_s": 373.1,
+      "median_response_s": 355.0,
+      "p90_response_s": 485.4,
+      "cvar90_response_s": 527.5,
+      "worst_cell_response_s": 658.4,
+      "coverage_share_within_threshold": 0.9936,
+      "area_mean_response_s": 380.3,
+      "areas_over_threshold_share": 0.0093,
       "threshold_s": 600.0,
-      "demand_cells": 323,
-      "areas_with_demand": 323,
+      "demand_cells": 321,
+      "areas_with_demand": 321,
       "lfb_first_engine": {
-        "mean_s": 310.1968920249584,
-        "p90_s": 420.36256802790956,
-        "share_within_6min": 0.7391098484848485,
-        "share_within_10min": 1.0,
-        "meets_avg_6": true,
+        "mean_s": 373.1389111328528,
+        "p90_s": 485.37201285381354,
+        "share_within_6min": 0.5264335095567304,
+        "share_within_10min": 0.993561068184899,
+        "meets_avg_6": false,
         "meets_90pct_10": true,
-        "passes": true
+        "passes": false
       },
       "total_pumps": 84
     },
     "random_replace": {
       "label": "random_replace",
       "n_posts": 84,
-      "expected_response_s": 297.4,
-      "median_response_s": 300.0,
-      "p90_response_s": 406.7,
-      "cvar90_response_s": 433.8,
-      "worst_cell_response_s": 559.8,
-      "coverage_share_within_threshold": 1.0,
-      "area_mean_response_s": 303.1,
-      "areas_over_threshold_share": 0.0,
+      "expected_response_s": 368.3,
+      "median_response_s": 358.2,
+      "p90_response_s": 495.1,
+      "cvar90_response_s": 542.0,
+      "worst_cell_response_s": 729.9,
+      "coverage_share_within_threshold": 0.9902,
+      "area_mean_response_s": 378.5,
+      "areas_over_threshold_share": 0.0187,
       "threshold_s": 600.0,
-      "demand_cells": 323,
-      "areas_with_demand": 323,
+      "demand_cells": 321,
+      "areas_with_demand": 321,
       "lfb_first_engine": {
-        "mean_s": 297.43526727249855,
-        "p90_s": 407.2829577528712,
-        "share_within_6min": 0.7855790043290043,
-        "share_within_10min": 1.0,
-        "meets_avg_6": true,
+        "mean_s": 368.27420575885685,
+        "p90_s": 497.92655957329157,
+        "share_within_6min": 0.5256201708011387,
+        "share_within_10min": 0.9901721567032669,
+        "meets_avg_6": false,
         "meets_90pct_10": true,
-        "passes": true
+        "passes": false
       }
     }
   },
   "eval": null,
-  "delta_vs_current_s": -32.6,
+  "delta_vs_current_s": -34.6,
   "travel": {
-    "scorer": "kolesar",
+    "scorer": "kolesar_pdf_p80",
     "surrogate_speed_kph": 28.0,
     "kolesar": {
       "a": 15.846,
@@ -110,6 +110,12 @@
       "c": 145.697,
       "e": 71.783,
       "breakpoint_km": 1.913
+    },
+    "pdf_transfer": {
+      "path": "/Users/sarpakalin/git/EMVRouteOptimization/data/processed/models/street_pdf_transfer.joblib",
+      "statistic": "p80",
+      "rush_mix": 0.25,
+      "mean_scale": 0.9803113191563491
     },
     "kolesar_fit": {
       "source": "london_default",
@@ -133,84 +139,84 @@
   "busy_vs_ignoring_busy": null,
   "pump_moves": [
     {
-      "from": 6,
-      "to": 163,
-      "pumps": 1,
-      "km": 5.93,
-      "from_name": "Tokyo Station 7",
-      "to_name": "Demand cell 215"
-    },
-    {
-      "from": 10,
-      "to": 98,
-      "pumps": 1,
-      "km": 18.55,
-      "from_name": "Tokyo Station 11",
-      "to_name": "Demand cell 14"
-    },
-    {
-      "from": 17,
-      "to": 134,
-      "pumps": 1,
-      "km": 8.92,
-      "from_name": "Tokyo Station 18",
-      "to_name": "Demand cell 84"
-    },
-    {
-      "from": 24,
-      "to": 84,
-      "pumps": 1,
-      "km": 20.77,
-      "from_name": "Tokyo Station 25",
-      "to_name": "Demand cell 0"
-    },
-    {
-      "from": 36,
-      "to": 118,
-      "pumps": 1,
-      "km": 6.61,
-      "from_name": "Tokyo Station 37",
-      "to_name": "Demand cell 34"
-    },
-    {
-      "from": 52,
-      "to": 106,
-      "pumps": 1,
-      "km": 11.29,
-      "from_name": "Tokyo Station 53",
-      "to_name": "Demand cell 22"
-    },
-    {
-      "from": 57,
+      "from": 8,
       "to": 122,
       "pumps": 1,
-      "km": 14.52,
-      "from_name": "Tokyo Station 58",
+      "km": 12.26,
+      "from_name": "Tokyo Station 9",
       "to_name": "Demand cell 38"
     },
     {
-      "from": 66,
-      "to": 129,
+      "from": 9,
+      "to": 130,
       "pumps": 1,
-      "km": 5.24,
-      "from_name": "Tokyo Station 67",
-      "to_name": "Demand cell 78"
+      "km": 6.6,
+      "from_name": "Tokyo Station 10",
+      "to_name": "Demand cell 47"
     },
     {
-      "from": 69,
-      "to": 93,
+      "from": 13,
+      "to": 111,
       "pumps": 1,
-      "km": 18.28,
-      "from_name": "Tokyo Station 70",
-      "to_name": "Demand cell 9"
+      "km": 17.95,
+      "from_name": "Tokyo Station 14",
+      "to_name": "Demand cell 27"
+    },
+    {
+      "from": 30,
+      "to": 87,
+      "pumps": 1,
+      "km": 12.98,
+      "from_name": "Tokyo Station 31",
+      "to_name": "Demand cell 3"
+    },
+    {
+      "from": 38,
+      "to": 98,
+      "pumps": 1,
+      "km": 16.74,
+      "from_name": "Tokyo Station 39",
+      "to_name": "Demand cell 14"
+    },
+    {
+      "from": 61,
+      "to": 110,
+      "pumps": 1,
+      "km": 13.36,
+      "from_name": "Tokyo Station 62",
+      "to_name": "Demand cell 26"
+    },
+    {
+      "from": 65,
+      "to": 106,
+      "pumps": 1,
+      "km": 10.55,
+      "from_name": "Tokyo Station 66",
+      "to_name": "Demand cell 22"
     },
     {
       "from": 70,
-      "to": 86,
+      "to": 135,
       "pumps": 1,
-      "km": 13.48,
+      "km": 7.41,
       "from_name": "Tokyo Station 71",
-      "to_name": "Demand cell 2"
+      "to_name": "Demand cell 93"
+    },
+    {
+      "from": 73,
+      "to": 151,
+      "pumps": 1,
+      "km": 10.69,
+      "from_name": "Tokyo Station 74",
+      "to_name": "Demand cell 68"
+    },
+    {
+      "from": 82,
+      "to": 85,
+      "pumps": 1,
+      "km": 13.87,
+      "from_name": "Tokyo Station 83",
+      "to_name": "Demand cell 1"
     }
   ],
   "street_refinement": null,
@@ -218,8 +224,8 @@
     "keep_slowest": true,
     "keep_average": true,
     "keep_boroughs": null,
-    "today_mean_s": 310.2,
-    "today_slowest10_s": 460.4
+    "today_mean_s": 373.14,
+    "today_slowest10_s": 527.54
   },
   "expand_pumps": "move",
   "replace_r": 10,
@@ -227,10 +233,10 @@
   "solver": {
     "solver": "genetic algorithm",
     "optimal": null,
-    "objective_value": 277.5996,
-    "generations": 147,
-    "evaluations": 11840,
-    "solve_s": 1.44,
+    "objective_value": 338.4882,
+    "generations": 119,
+    "evaluations": 9600,
+    "solve_s": 1.39,
     "params": {
       "population": 80,
       "max_generations": 400,
@@ -245,26 +251,24 @@
       "feasible": true
     },
     "history_every_10": [
-      292.739,
-      280.156,
-      278.063,
-      277.801,
-      277.801,
-      277.8,
-      277.8,
-      277.6,
-      277.6,
-      277.6,
-      277.6,
-      277.6,
-      277.6,
-      277.6,
-      277.6
+      355.812,
+      343.225,
+      340.013,
+      338.749,
+      338.488,
+      338.488,
+      338.488,
+      338.488,
+      338.488,
+      338.488,
+      338.488,
+      338.488
     ]
   },
-  "honesty": "Response = predicted drive + station turnout (LFB attendance is mobilise->arrive; travel-only scoring was wrong). Judged on LFB first-engine KPIs: mean <= 6 min, > 90% within 10 min. Drive comes from the chosen scorer (kolesar). Turnout: default (existing stations), 60 s for new sites. Discrete candidates (existing houses + demand centroids); house sites are OpenStreetMap station buildings. No land, zoning or staffing constraints. Station size (n_pumps) defaults from LFB two-pump inference (~40 stations with a second appliance). resize mode reallocates a fixed pump budget under a capacity-scaled busy model; other modes keep baseline pumps unless overridden. Busy blend applies when use_busy=True or mode=resize (location optimisation still uses nearest engine).",
+  "honesty": "Response = predicted drive + station turnout (LFB attendance is mobilise->arrive; travel-only scoring was wrong). Judged on LFB first-engine KPIs: mean <= 6 min, > 90% within 10 min. Drive comes from the chosen scorer (kolesar_pdf_p80). Turnout: default (existing stations), 60 s for new sites. Discrete candidates (existing houses + demand centroids); house sites are OpenStreetMap station buildings. No land, zoning or staffing constraints. Station size (n_pumps) defaults from LFB two-pump inference (~40 stations with a second appliance). resize mode reallocates a fixed pump budget under a capacity-scaled busy model; other modes keep baseline pumps unless overridden. Busy blend applies when use_busy=True or mode=resize (location optimisation still uses nearest engine).",
   "city_name": "Tokyo",
   "n_stations": 84,
-  "elapsed_s": 3.6,
-  "demand": "population_proxy"
+  "elapsed_s": 4.1,
+  "demand": "population_proxy",
+  "travel_note": "kolesar_pdf_p80 multiplies crow-Kolesar drive times by London trip-spread 80th-percentile ratios (rush-aware blend) so placement prefers layouts that stay fast under realistic travel-time noise."
 }

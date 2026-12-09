@@ -1,0 +1,104 @@
+{
+  "doc": "Secondary checks on Test A (after the fixed FAIL) \u2014 docs/prediction_relocations_and_late_2026.md.\n\nDoes **not** change pass/fail. Uses ``relocation_test.csv`` only (no new attendance reads).\n\n1. Events 1\u20133, 5, 6 (without Dockhead) \u2014 promised secondary in the prediction.\n2. Events 1\u20133, 5 only (drop the Dockhead\u2013Deptford overlapping pair) \u2014 exploratory isolation.\n\nPass marks applied the same way as the primary test, for reporting only.\n\nWrites ``data/figures/validation/relocations/secondary/``.\n\nRun:  PYTHONPATH=src .venv/bin/python scripts/relocation_secondary.py\n",
+  "primary_model": "pred: lightgbm / busy",
+  "note": "Secondary/exploratory only. Fixed Test A on events 1\u20136 FAILED. Dropping events after seeing results does not create a pass.",
+  "analyses": {
+    "primary_events_1_to_6": {
+      "n_events": 6,
+      "events": [
+        "LEYTONSTONE",
+        "SHADWELL",
+        "PURLEY",
+        "DOCKHEAD",
+        "PLAISTOW",
+        "DEPTFORD"
+      ],
+      "clear_recorded_events": [
+        "LEYTONSTONE",
+        "SHADWELL",
+        "PURLEY",
+        "DOCKHEAD",
+        "PLAISTOW"
+      ],
+      "direction_ok": false,
+      "overall_recorded_s": 49.44,
+      "overall_recorded_lo_s": 33.82,
+      "overall_recorded_hi_s": 64.96,
+      "overall_pred_s": 67.13,
+      "overall_in_range": false,
+      "mae_s": 31.69,
+      "mae_ok": false,
+      "errors_s": {
+        "LEYTONSTONE": -28.2,
+        "SHADWELL": -12.7,
+        "PURLEY": -4.2,
+        "DOCKHEAD": -56.9,
+        "PLAISTOW": -1.7,
+        "DEPTFORD": 86.3
+      },
+      "would_pass_all_three_if_primary": false
+    },
+    "secondary_without_dockhead": {
+      "n_events": 5,
+      "events": [
+        "LEYTONSTONE",
+        "SHADWELL",
+        "PURLEY",
+        "PLAISTOW",
+        "DEPTFORD"
+      ],
+      "clear_recorded_events": [
+        "LEYTONSTONE",
+        "SHADWELL",
+        "PURLEY",
+        "PLAISTOW"
+      ],
+      "direction_ok": true,
+      "overall_recorded_s": 51.57,
+      "overall_recorded_lo_s": 35.85,
+      "overall_recorded_hi_s": 67.14,
+      "overall_pred_s": 75.73,
+      "overall_in_range": false,
+      "mae_s": 26.63,
+      "mae_ok": false,
+      "errors_s": {
+        "LEYTONSTONE": -28.2,
+        "SHADWELL": -12.7,
+        "PURLEY": -4.2,
+        "PLAISTOW": -1.7,
+        "DEPTFORD": 86.3
+      },
+      "would_pass_all_three_if_primary": false
+    },
+    "exploratory_without_dockhead_deptford_pair": {
+      "n_events": 4,
+      "events": [
+        "LEYTONSTONE",
+        "SHADWELL",
+        "PURLEY",
+        "PLAISTOW"
+      ],
+      "clear_recorded_events": [
+        "LEYTONSTONE",
+        "SHADWELL",
+        "PURLEY",
+        "PLAISTOW"
+      ],
+      "direction_ok": true,
+      "overall_recorded_s": 86.83,
+      "overall_recorded_lo_s": 71.25,
+      "overall_recorded_hi_s": 102.63,
+      "overall_pred_s": 76.21,
+      "overall_in_range": true,
+      "mae_s": 11.71,
+      "mae_ok": true,
+      "errors_s": {
+        "LEYTONSTONE": -28.2,
+        "SHADWELL": -12.7,
+        "PURLEY": -4.2,
+        "PLAISTOW": -1.7
+      },
+      "would_pass_all_three_if_primary": true
+    }
+  }
+}

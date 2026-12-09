@@ -1,11 +1,11 @@
 candidate_id,site_name,layer,lon,lat,is_existing,borough,n_pumps_baseline
 2,Mumbai Station 3,existing_fire_station,72.8273132739007,18.913241956274227,True,,1
-9,Mumbai Station 10,existing_fire_station,72.81308794850572,18.900878203051835,True,,1
-12,Mumbai Station 13,existing_fire_station,72.82711894864518,18.95293151917183,True,,1
-15,Mumbai Station 16,existing_fire_station,72.82782559168857,19.016160099761024,True,,1
-22,Mumbai Station 23,existing_fire_station,72.82504322609516,18.96177240459056,True,,1
-30,Mumbai Station 31,existing_fire_station,72.85533241740762,19.032477867401255,True,,1
-48,Mumbai Station 49,existing_fire_station,72.83793645040508,19.0135713142466,True,,1
+10,Mumbai Station 11,existing_fire_station,72.82360817734286,18.95410641802679,True,,1
+26,Mumbai Station 27,existing_fire_station,72.85685796000011,19.04038446261923,True,,1
+27,Mumbai Station 28,existing_fire_station,72.83406151354035,18.92622560154229,True,,1
+35,Mumbai Station 36,existing_fire_station,72.8419434583198,18.969359204411315,True,,1
+36,Mumbai Station 37,existing_fire_station,72.86918656817528,19.022883546758063,True,,1
+37,Mumbai Station 38,existing_fire_station,72.81180548335388,18.992102881670952,True,,1
+38,Mumbai Station 39,existing_fire_station,72.82942889398757,18.92548766980429,True,,1
 53,Mumbai Station 54,existing_fire_station,72.85134737458216,19.034032580331452,True,,1
-59,Mumbai Station 60,existing_fire_station,72.83174975625141,18.925149744691975,True,,1
-60,Mumbai Station 61,existing_fire_station,72.84194226901725,19.018453902315667,True,,1
+54,Mumbai Station 55,existing_fire_station,72.90057839055949,18.959894437673732,True,,1

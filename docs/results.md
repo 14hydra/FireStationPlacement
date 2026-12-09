@@ -147,15 +147,25 @@ coverage onto target. Production median MAE on the same placement trips: 46.6 s 
 essentially tied). Detail: `docs/travel_time_intervals.md`. Figure:
 `data/figures/analysis/travel_time_intervals/coverage.png`.
 
-### 1.1e Megacity layouts scored with transferable trip-spread PDF
+### 1.1e Megacity layouts with transferable trip-spread PDF (placement + scoring)
 
-Source: `data/figures/megacities/pdf_eval/summary.csv` (`scripts/megacity_pdf_evaluate.py`).
-Placement still uses **Kolesar** point times. After the fact, London 2024
-`drive / Kolesar` residual ratios (rush × length bin — the transferable part of
-Ricky’s street PDF simulator) are applied to each city’s cell drives. Across all
-listed megacities the PDF median Δ matches the point Δ within a few seconds and
-**P(plan faster) = 1.00** on 100 paired draws (midday). Full street-edge offsets
-are London-only and are not used here. See `docs/megacities.md`.
+Source: `data/figures/megacities/summary.csv`, `summary_pdf_vs_kolesar.csv`,
+`pdf_eval/summary.csv` (`scripts/run_megacity_placement.py --scorer kolesar_pdf_p80`,
+`scripts/megacity_pdf_evaluate.py`).
+
+**What changed:** megacity Move-10 now **places** on crow-Kolesar drive times scaled by
+London trip-spread **p80** ratios (rush mix 25%), then Monte Carlo–scores the layout.
+Point-only Kolesar baseline kept in `summary_kolesar_baseline.csv`.
+
+| | Point Kolesar place | PDF p80 place |
+|---|---:|---:|
+| Mean Δ (s, on that scorer’s clock) | −35.5 | **−42.8** |
+| Mean relative Δ (Δ / today’s average) | −12.7% | **−12.7%** |
+| Monte Carlo P(plan faster) | 1.00 | **1.00** |
+
+Absolute seconds grow because the PDF clock is ~1.24× slower (p80 noise); relative
+savings stay similar while layouts are chosen to hold up under that noise. Figure
+`17_megacity_pdf_check.png`. Detail: `docs/megacities.md`.
 
 ### 1.1f Advisor-style PDF travel-time model (vs LightGBM / Kolesar)
 
@@ -689,6 +699,18 @@ Reading:
 - The direction of the errors on the clean events is mostly too small (models under-predict how much slower an area gets),
   consistent with the 2014 test (+67.5 predicted against +70.5 recorded).
 
+**Secondary / exploratory (after the FAIL; does not change the verdict).** Source:
+`scripts/relocation_secondary.py`, `validation/relocations/secondary/`. The prediction promised a secondary score on
+events 1–3, 5 and 6 (without Dockhead). That set still fails (Deptford’s +86 s error remains; MAE 26.6 s; overall
+predicted 75.7 s outside recorded 51.6 [35.9, 67.1]). An *exploratory* isolation that also drops Deptford (events 1–3, 5
+only) would meet all three marks (direction OK; overall predicted 76.2 s inside recorded 86.8 [71.3, 102.6]; MAE
+11.7 s). That is an explanation of *where* the method breaks (overlapping concurrent rebuilds), not a pass — events
+cannot be dropped after seeing results. Figure: `secondary/recorded_vs_predicted.png`.
+
+**Reproducibility note (2026-12-09):** re-running `relocation_test.py --check-2014` with current code drifts LightGBM
+busy to ~68.8 s (vs the Test A gate’s 67.5 s). The historical gate snapshot that allowed the one-shot run is kept in
+`check_2014/summary.json`. Kolesar numbers are unchanged.
+
 ---
 
 ## 4. Choosing the objective
@@ -1165,6 +1187,21 @@ five target boroughs missed it in 2024. Recorded 2024 borough average plus the m
   offset (about 18-21 s, 5.7) cancels in the change but not in the baseline, which is why the recorded 2024 baseline is used.
 - The 360 s target is a borough average. It says nothing about single calls, and LFB does not commit to it below
   borough level.
+
+### 5.8b Target-count sensitivity (after the fact, 2026-12-09)
+
+Source: `scripts/target_count_sensitivity.py`, `data/figures/placement/target_count_sensitivity/`. Same Rule B Move-10
+layout and 2026 borough deltas as 5.8; only the *set* of “target” boroughs changes (k = 3, 5, 7 slowest from recorded
+2024). Pre-registered test remains k = 5.
+
+| k | LightGBM | Road | Kolesar | ≥10 s under all 3? | Any borough ≥1 s worse? |
+|---|---:|---:|---:|---|---|
+| 3 (after fact) | −11.0 | −14.6 | −9.9 | No (Kolesar −9.9) | No |
+| **5 (pre-registered)** | **−13.7** | **−16.1** | **−13.0** | **Yes** | **No** |
+| 7 (after fact) | −10.1 | −11.9 | −9.6 | No (Kolesar −9.6) | No |
+
+Reading: protection (“no borough worse”) is stable. The 10 s bar is tightest under straight-line Kolesar and is why
+k = 5 was the right pre-registered size — k = 3 and k = 7 miss that model by under a second. Not a new pass mark.
 
 ### 5.9 Beyond the average: calls over 6 minutes (exploratory, after Part 2, 2026-11-18)
 

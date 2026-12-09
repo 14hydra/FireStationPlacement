@@ -17,5 +17,6 @@
     "lightgbm / busy": 67.5,
     "tolerance": 0.5
   },
-  "pass": true
+  "pass": true,
+  "note": "Snapshot from the Test A gate (2026-12-06). A 2026-12-09 re-run of the same check with current code drifts LightGBM busy to ~68.8 s; do not overwrite this historical gate record."
 }

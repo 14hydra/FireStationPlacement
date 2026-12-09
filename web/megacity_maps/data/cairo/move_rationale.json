@@ -5,8 +5,8 @@
     "lat": 29.942837450991227,
     "lon": 31.284591419961277,
     "local_share": 0.03841330605240578,
-    "local_before_s": 240.15574203499222,
-    "local_after_s": 240.15574203499222,
+    "local_before_s": 289.0487673536179,
+    "local_after_s": 289.0487673536179,
     "local_delta_s": 0.0,
     "why": "Nearby demand still within ~6 min (modelled)"
   },
@@ -16,32 +16,21 @@
     "lat": 30.0397913155603,
     "lon": 31.30906348516509,
     "local_share": 0.07214045277539437,
-    "local_before_s": 266.61343657772795,
-    "local_after_s": 233.41938521981518,
-    "local_delta_s": -33.19405135791276,
+    "local_before_s": 319.14567024087285,
+    "local_after_s": 279.28515149794106,
+    "local_delta_s": -39.86051874293188,
     "why": "Nearby demand still within ~6 min (modelled)"
   },
   {
     "role": "closed",
-    "name": "Cairo Station 37",
-    "lat": 29.931416376806315,
-    "lon": 31.395660727636933,
-    "local_share": 0.0026400897630519437,
-    "local_before_s": 271.70959929499645,
-    "local_after_s": 272.8529872153233,
-    "local_delta_s": 1.1433879203268587,
-    "why": "Low local demand share"
-  },
-  {
-    "role": "opened",
-    "name": "Demand cell 0",
-    "lat": 30.015866297468353,
-    "lon": 31.229613924050632,
-    "local_share": 0.05775196356676127,
-    "local_before_s": 242.5947613196939,
-    "local_after_s": 174.49127593572976,
-    "local_delta_s": -68.10348538396411,
-    "why": "Large local modelled speed-up"
+    "name": "Cairo Station 61",
+    "lat": 29.934588783279537,
+    "lon": 31.285355662556217,
+    "local_share": 0.026004884166061646,
+    "local_before_s": 263.3310106555711,
+    "local_after_s": 263.3310106555711,
+    "local_delta_s": 0.0,
+    "why": "Nearby demand still within ~6 min (modelled)"
   },
   {
     "role": "opened",
@@ -49,9 +38,9 @@
     "lat": 30.000506550834476,
     "lon": 31.247335160848184,
     "local_share": 0.07662860537258266,
-    "local_before_s": 252.58363184132756,
-    "local_after_s": 182.10926619490823,
-    "local_delta_s": -70.47436564641939,
+    "local_before_s": 303.4261200493305,
+    "local_after_s": 249.44954952878368,
+    "local_delta_s": -53.97657052054679,
     "why": "Large local modelled speed-up"
   },
   {
@@ -60,9 +49,9 @@
     "lat": 30.055129746835444,
     "lon": 31.247518987341778,
     "local_share": 0.0708204078938684,
-    "local_before_s": 306.73871991692835,
-    "local_after_s": 193.2156901523956,
-    "local_delta_s": -113.52302976453271,
+    "local_before_s": 367.1289528038195,
+    "local_after_s": 230.94384242958188,
+    "local_delta_s": -136.18511037423764,
     "why": "Large local modelled speed-up"
   },
   {
@@ -71,9 +60,9 @@
     "lat": 30.04203589794304,
     "lon": 31.24717128164557,
     "local_share": 0.07313048643653884,
-    "local_before_s": 299.7491065171851,
-    "local_after_s": 194.43816701044668,
-    "local_delta_s": -105.31093950673839,
+    "local_before_s": 358.49039647244746,
+    "local_after_s": 232.39587496026832,
+    "local_delta_s": -126.09452151217913,
     "why": "Large local modelled speed-up"
   },
   {
@@ -82,9 +71,9 @@
     "lat": 30.029117533623417,
     "lon": 31.26240506329114,
     "local_share": 0.07280047521615735,
-    "local_before_s": 282.32160101838696,
-    "local_after_s": 209.50789607426307,
-    "local_delta_s": -72.81370494412388,
+    "local_before_s": 338.8073833397685,
+    "local_after_s": 251.21533231388557,
+    "local_delta_s": -87.59205102588297,
     "why": "Large local modelled speed-up"
   },
   {
@@ -93,9 +82,9 @@
     "lat": 30.04203311207163,
     "lon": 31.29231799938253,
     "local_share": 0.06857633159527424,
-    "local_before_s": 286.71170424767143,
-    "local_after_s": 240.05311886641618,
-    "local_delta_s": -46.65858538125521,
+    "local_before_s": 343.17076478593566,
+    "local_after_s": 286.7151481565726,
+    "local_delta_s": -56.45561662936304,
     "why": "Large local modelled speed-up"
   },
   {
@@ -104,9 +93,20 @@
     "lat": 30.068528740402577,
     "lon": 31.232370201286574,
     "local_share": 0.047653620223087584,
-    "local_before_s": 328.28940219196875,
-    "local_after_s": 209.1172460716687,
-    "local_delta_s": -119.17215612030002,
+    "local_before_s": 392.57539497621514,
+    "local_after_s": 249.2461599739855,
+    "local_delta_s": -143.32923500222964,
+    "why": "Large local modelled speed-up"
+  },
+  {
+    "role": "opened",
+    "name": "Demand cell 27",
+    "lat": 30.00064647771051,
+    "lon": 31.33737699504678,
+    "local_share": 0.05497986931555673,
+    "local_before_s": 332.1949678742986,
+    "local_after_s": 285.6428394789799,
+    "local_delta_s": -46.552128395318654,
     "why": "Large local modelled speed-up"
   },
   {
@@ -115,9 +115,9 @@
     "lat": 30.0005164556962,
     "lon": 31.369812658227847,
     "local_share": 0.04600356412118012,
-    "local_before_s": 337.72047265801984,
-    "local_after_s": 263.73593809994895,
-    "local_delta_s": -73.98453455807085,
+    "local_before_s": 405.482338394301,
+    "local_after_s": 313.26576378008093,
+    "local_delta_s": -92.2165746142201,
     "why": "Large local modelled speed-up"
   },
   {
@@ -126,9 +126,9 @@
     "lat": 29.98525914901617,
     "lon": 31.262355433011656,
     "local_share": 0.06666226651706159,
-    "local_before_s": 274.79513513674146,
-    "local_after_s": 215.43314958938055,
-    "local_delta_s": -59.36198554736097,
+    "local_before_s": 329.5188758077571,
+    "local_after_s": 258.4407001961681,
+    "local_delta_s": -71.078175611589,
     "why": "Large local modelled speed-up"
   },
   {
@@ -137,9 +137,9 @@
     "lat": 30.081407110945644,
     "lon": 31.307273268801193,
     "local_share": 0.05887400171605835,
-    "local_before_s": 324.53216404645065,
-    "local_after_s": 256.04859396170355,
-    "local_delta_s": -68.48357008474713,
+    "local_before_s": 388.90184801319873,
+    "local_after_s": 305.3834245715185,
+    "local_delta_s": -83.51842344168031,
     "why": "Large local modelled speed-up"
   }
 ]

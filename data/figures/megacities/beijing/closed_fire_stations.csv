@@ -1,11 +1,11 @@
 candidate_id,site_name,layer,lon,lat,is_existing,borough,n_pumps_baseline
-4,Beijing Station 5,existing_fire_station,116.5423564830922,40.08383884018587,True,,1
+5,Beijing Station 6,existing_fire_station,116.39649725484328,40.0895823766577,True,,1
 8,Beijing Station 9,existing_fire_station,116.62687024572358,39.949966241920706,True,,1
+9,Beijing Station 10,existing_fire_station,116.5454218983055,40.021858555494205,True,,1
 10,Beijing Station 11,existing_fire_station,116.57293117197896,40.01520720150795,True,,1
+13,Beijing Station 14,existing_fire_station,116.38703137745335,39.84141689521672,True,,1
 19,Beijing Station 20,existing_fire_station,116.5261985913944,40.07180796570654,True,,1
-20,Beijing Station 21,existing_fire_station,116.33535843016858,39.75440781870617,True,,1
-34,Beijing Station 35,existing_fire_station,116.5759535917837,39.99828643416447,True,,1
 46,Beijing Station 47,existing_fire_station,116.44276662594598,40.06999370430226,True,,1
 48,Beijing Station 49,existing_fire_station,116.3954588561934,40.02053791053907,True,,1
 49,Beijing Station 50,existing_fire_station,116.41572601024586,40.015923959811445,True,,1
-62,Beijing Station 63,existing_fire_station,116.27093178685476,39.98593363923401,True,,1
+60,Beijing Station 61,existing_fire_station,116.1877353057002,39.8373292011017,True,,1

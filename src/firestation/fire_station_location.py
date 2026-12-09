@@ -76,7 +76,10 @@ from .station_capacity import (
     resolve_pump_vector,
 )
 
-SCORERS = ("lgbm", "lgbm_q90", "lgbm_speeds", "speeds", "road", "kolesar", "crow")
+SCORERS = (
+    "lgbm", "lgbm_q90", "lgbm_speeds", "speeds", "road",
+    "kolesar", "kolesar_pdf", "kolesar_pdf_p80", "crow",
+)
 
 # How much each call counts as demand (LFB IncidentGroup / PropertyCategory).
 SEVERITY_SCHEMES = {
@@ -176,6 +179,8 @@ def build_travel_matrix(
       * ``speeds``  — learned street speeds alone (``firestation.street_speeds``)
       * ``road``    — shortest legal road km → Kolesar (road-km fit)
       * ``kolesar`` — crow-flies km → :class:`KolesarModel` (London default if none given)
+      * ``kolesar_pdf`` — Kolesar × London trip-spread mean ratio (transfer PDF)
+      * ``kolesar_pdf_p80`` — Kolesar × London trip-spread 80th-percentile ratio (reliable / conservative)
       * ``crow``    — flat-speed surrogate
     """
     if scorer not in SCORERS:
@@ -198,7 +203,7 @@ def build_travel_matrix(
 
         T, m = road_matrix(candidates, cells)
         return T, {**meta, **m}
-    if scorer == "kolesar":
+    if scorer in {"kolesar", "kolesar_pdf", "kolesar_pdf_p80"}:
         model = kolesar or KolesarModel.london_default()
         km = haversine_km(
             candidates["lon"].to_numpy(dtype=float)[:, None],
@@ -207,7 +212,25 @@ def build_travel_matrix(
             cells["lat"].to_numpy(dtype=float)[None, :],
         )
         meta["kolesar"] = model.to_dict()
-        return np.maximum(model.predict(km), 15.0), meta
+        T = np.maximum(model.predict(km), 15.0)
+        if scorer == "kolesar":
+            return T, meta
+        from .transfer_pdf import DEFAULT_PATH, load_pdf, scale_drive_matrix
+
+        if not DEFAULT_PATH.exists():
+            raise FileNotFoundError(
+                f"{scorer} needs {DEFAULT_PATH}; run scripts/megacity_pdf_evaluate.py --refit"
+            )
+        bundle = load_pdf()
+        statistic = "mean" if scorer == "kolesar_pdf" else "p80"
+        T2 = scale_drive_matrix(T, bundle, hour=12.0, statistic=statistic, rush_mix=0.25)
+        meta["pdf_transfer"] = {
+            "path": str(DEFAULT_PATH),
+            "statistic": statistic,
+            "rush_mix": 0.25,
+            "mean_scale": float(np.mean(T2 / np.maximum(T, 1.0))),
+        }
+        return T2, meta
     return surrogate.matrix(candidates, cells), meta
 
 

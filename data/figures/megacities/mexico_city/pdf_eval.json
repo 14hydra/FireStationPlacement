@@ -5,46 +5,46 @@
     "n_cells": 190,
     "n_draws": 100,
     "point_kolesar": {
-      "average_s_today": 293.0954471995383,
-      "average_s_plan": 259.20481107671867,
-      "delta_s": -33.89063612281956,
-      "within_6min_today": 0.8483029801324504,
-      "within_6min_plan": 0.9234961368653423
+      "average_s_today": 351.97659062138166,
+      "average_s_plan": 311.0660286837308,
+      "delta_s": -40.91056193765088,
+      "within_6min_today": 0.6142384105960266,
+      "within_6min_plan": 0.7339955849889626
     },
     "pdf_transfer": {
-      "average_delta_s_mean": -33.99350406796863,
-      "average_delta_s_p10": -36.89586382246596,
-      "average_delta_s_p50": -33.99877273104869,
-      "average_delta_s_p90": -31.139449116952886,
+      "average_delta_s_mean": -42.665725388648205,
+      "average_delta_s_p10": -46.12535183564293,
+      "average_delta_s_p50": -42.63914094760949,
+      "average_delta_s_p90": -38.620628628093606,
       "prob_plan_faster": 1.0,
-      "within_6min_today_mean": 0.7577586920529795,
-      "within_6min_plan_mean": 0.8343639624724059,
-      "within_6min_lift_mean": 0.07660527041942607,
-      "within_6min_lift_p10": 0.056098233995584924,
-      "within_6min_lift_p90": 0.0996274834437087
+      "within_6min_today_mean": 0.5632898730684324,
+      "within_6min_plan_mean": 0.66201710816777,
+      "within_6min_lift_mean": 0.09872723509933763,
+      "within_6min_lift_p10": 0.08067052980132448,
+      "within_6min_lift_p90": 0.1196743929359822
     }
   },
   "rush_hour": {
     "n_cells": 190,
     "n_draws": 100,
     "point_kolesar": {
-      "average_s_today": 293.0954471995383,
-      "average_s_plan": 259.20481107671867,
-      "delta_s": -33.89063612281956,
-      "within_6min_today": 0.8483029801324504,
-      "within_6min_plan": 0.9234961368653423
+      "average_s_today": 351.97659062138166,
+      "average_s_plan": 311.0660286837308,
+      "delta_s": -40.91056193765088,
+      "within_6min_today": 0.6142384105960266,
+      "within_6min_plan": 0.7339955849889626
     },
     "pdf_transfer": {
-      "average_delta_s_mean": -35.177398931053986,
-      "average_delta_s_p10": -38.725778532185714,
-      "average_delta_s_p50": -34.88069136472592,
-      "average_delta_s_p90": -32.42099387814479,
+      "average_delta_s_mean": -43.977245584269085,
+      "average_delta_s_p10": -48.08406970758279,
+      "average_delta_s_p50": -43.638203092988874,
+      "average_delta_s_p90": -40.37030604295685,
       "prob_plan_faster": 1.0,
-      "within_6min_today_mean": 0.7265480132450327,
-      "within_6min_plan_mean": 0.8093612030905074,
-      "within_6min_lift_mean": 0.08281318984547464,
-      "within_6min_lift_p10": 0.06216887417218545,
-      "within_6min_lift_p90": 0.10250413907284761
+      "within_6min_today_mean": 0.5206084437086091,
+      "within_6min_plan_mean": 0.6164210816777038,
+      "within_6min_lift_mean": 0.09581263796909471,
+      "within_6min_lift_p10": 0.07534492273730645,
+      "within_6min_lift_p90": 0.11824641280353171
     }
   },
   "caveat": "London transfer PDF ratios on Kolesar megacity point times; proxy demand; not validated on local fire attendance."

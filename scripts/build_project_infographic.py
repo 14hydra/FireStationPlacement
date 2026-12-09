@@ -141,8 +141,8 @@ def build_significance() -> None:
         "turns, 20 mph roads…), then place\n"
         "stations with that model.\n"
         "\n"
-        "We also check against London’s real\n"
-        "2014 station closures.",
+        "We report % error + honest time ranges,\n"
+        "and check megacity moves under noise.",
         fontsize=10.5,
         color=INK,
         va="top",
@@ -223,27 +223,29 @@ def build_what_is_new() -> None:
     items = [
         (
             ORANGE,
-            "We made a bet before looking",
-            "We wrote the target boroughs and the pass marks first, then ran 2026 once.\n"
-            "It passed: about 13–16 seconds faster in the slowest boroughs, no borough ≥1 s worse.",
+            "60–90 s pitch (say this)",
+            "Question: can a few moves speed London’s five slowest boroughs with none worse?\n"
+            "Before 2026 we fixed targets and pass marks. Jan–Jul 2026 PASSed under three models:\n"
+            "−13.7 / −16.1 / −13.0 s; worst +0.4 s. Gap: ~13% of calls +148 s. Limit: modelled\n"
+            "times; Test A on real rebuilds FAILED (overlap miss) — Part 2 not physically validated.",
         ),
         (
             BLUE,
-            "We found a hidden wait in real calls",
-            "About 13% of the time the local station looks free and closer, but another station arrives first.\n"
-            "Those calls are roughly 2½ minutes slower (+148 s). Moving stations cannot fix all of that.",
+            "We made a bet before looking",
+            "Target boroughs and pass marks were written first, then 2026 was scored once.\n"
+            "Full PASS: 13–16 s faster in the slowest boroughs, no borough ≥1 s worse, slope 1.04.",
         ),
         (
             GREEN,
-            "We use streets, then check the past",
-            "Travel times come from street traits on real fire trips — not distance alone.\n"
-            "We also check against London’s real 2014 station closures and who really gets sent.",
+            "We found a hidden wait in real calls",
+            "About 13% of the time the local station looks free and closer, but another arrives first.\n"
+            "Those calls are roughly 2½ minutes slower (+148 s). Relocation alone cannot fix all of that.",
         ),
         (
             TEAL,
             "What is NOT the new part",
-            "Placing stations on a map is old. A slightly better error score alone is not the story.\n"
-            "The story is: promise → test → limit we found in the records.",
+            "Placing stations on a map is old. MAE a few seconds better than Kolesar is not the story.\n"
+            "Megacity/PDF/intervals are checks. The story is: promise → test → recorded limit.",
         ),
     ]
     y = 6.35

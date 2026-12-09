@@ -1,0 +1,10 @@
+k,scorer,scorer_label,targets,target_calls_2026,target_mean_d_s,official_k5_d_s,meets_10s,worst_borough_d_s,n_boroughs_1s_worse,protects_all,pre_registered
+3,lgbm,LightGBM,"HILLINGDON, HAVERING, ENFIELD",6758,-10.97,,True,0.0,0,True,False
+3,road,Road Kolesar,"HILLINGDON, HAVERING, ENFIELD",6758,-14.64,,True,0.11,0,True,False
+3,kolesar,Straight Kolesar,"HILLINGDON, HAVERING, ENFIELD",6758,-9.93,,False,0.41,0,True,False
+5,lgbm,LightGBM,"HILLINGDON, HAVERING, ENFIELD, BROMLEY, REDBRIDGE",10992,-13.69,-13.69,True,0.0,0,True,True
+5,road,Road Kolesar,"HILLINGDON, HAVERING, ENFIELD, BROMLEY, REDBRIDGE",10992,-16.13,-16.13,True,0.11,0,True,True
+5,kolesar,Straight Kolesar,"HILLINGDON, HAVERING, ENFIELD, BROMLEY, REDBRIDGE",10992,-12.97,-12.97,True,0.41,0,True,True
+7,lgbm,LightGBM,"HILLINGDON, HAVERING, ENFIELD, BROMLEY, REDBRIDGE, RICHMOND UPON THAMES, BRENT",14846,-10.14,,True,0.0,0,True,False
+7,road,Road Kolesar,"HILLINGDON, HAVERING, ENFIELD, BROMLEY, REDBRIDGE, RICHMOND UPON THAMES, BRENT",14846,-11.94,,True,0.11,0,True,False
+7,kolesar,Straight Kolesar,"HILLINGDON, HAVERING, ENFIELD, BROMLEY, REDBRIDGE, RICHMOND UPON THAMES, BRENT",14846,-9.6,,False,0.41,0,True,False

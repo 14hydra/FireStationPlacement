@@ -13,6 +13,7 @@ Run:
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import shutil
 import subprocess
@@ -229,7 +230,12 @@ def _export_viewer(city_id: str, out_dir: Path, summary: dict) -> None:
         "pop_millions": city.pop_millions,
         "notes": city.notes,
         "metrics": summary,
-        "caveat": "Population-proxy demand + Kolesar travel times; not validated on local fire records.",
+        "caveat": (
+            "Population-proxy demand; travel times are crow-Kolesar scaled by a London "
+            "trip-spread PDF for transfer reliability — not validated on local fire records."
+            if str(summary.get("scorer", "")).startswith("kolesar_pdf")
+            else "Population-proxy demand + Kolesar travel times; not validated on local fire records."
+        ),
     }
     (dest / "summary.json").write_text(json.dumps(viewer_summary, indent=2) + "\n")
     # copy summary next to figures too
@@ -248,6 +254,7 @@ def run_one(
     demand_candidates: int = 40,
     synthetic_stations: bool = True,
     n_cells: int = 1800,
+    scorer: str = "kolesar_pdf_p80",
 ) -> dict:
     city = get_megacity(city_id)
     _ensure_inputs(
@@ -286,7 +293,8 @@ def run_one(
     out_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     print(
-        f"\n=== {city.name}: {len(houses)} stations, {len(incidents):,} proxy incidents → replace {replace} ===",
+        f"\n=== {city.name}: {len(houses)} stations, {len(incidents):,} proxy incidents → "
+        f"replace {replace} · scorer={scorer} ===",
         flush=True,
     )
     result = run_fire_station_plan(
@@ -301,7 +309,7 @@ def run_one(
         objective="response_time",
         threshold_min=10.0,
         cap_min=12.0,
-        scorer="kolesar",
+        scorer=scorer,
         keep_slowest=True,
         keep_average=True,
         keep_boroughs=None,
@@ -330,8 +338,15 @@ def run_one(
     summary["n_stations"] = int(len(houses))
     summary["n_incidents"] = int(len(incidents))
     summary["elapsed_s"] = round(elapsed, 1)
-    summary["scorer"] = "kolesar"
+    summary["scorer"] = scorer
     summary["demand"] = "population_proxy"
+    summary["travel_note"] = (
+        "kolesar_pdf_p80 multiplies crow-Kolesar drive times by London trip-spread "
+        "80th-percentile ratios (rush-aware blend) so placement prefers layouts that "
+        "stay fast under realistic travel-time noise."
+        if scorer.startswith("kolesar_pdf")
+        else "Point Kolesar / crow travel times."
+    )
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
     # Metrics for aggregate table
@@ -416,6 +431,12 @@ def main() -> int:
     ap.add_argument("--solver-time", type=float, default=45.0)
     ap.add_argument("--n-cells", type=int, default=1800)
     ap.add_argument(
+        "--scorer",
+        default="kolesar_pdf_p80",
+        choices=["kolesar", "kolesar_pdf", "kolesar_pdf_p80", "crow"],
+        help="Travel scorer (default: Kolesar × London PDF p80 for reliable transfer)",
+    )
+    ap.add_argument(
         "--no-pdf-eval",
         action="store_true",
         help="Skip post-placement Monte Carlo with London transfer PDF (on by default)",
@@ -423,6 +444,12 @@ def main() -> int:
     args = ap.parse_args()
     skip_graph = not args.with_graph
     do_pdf = not args.no_pdf_eval
+
+    # Keep the previous point-Kolesar table for before/after comparison
+    baseline = FIG_ROOT / "summary_kolesar_baseline.csv"
+    if not baseline.exists() and (FIG_ROOT / "summary.csv").exists():
+        shutil.copy2(FIG_ROOT / "summary.csv", baseline)
+        print("saved baseline", baseline, flush=True)
 
     rows = []
     failed = []
@@ -439,6 +466,7 @@ def main() -> int:
                     # Default: OSM + density fill (realistic). Opt into pure synthetic.
                     synthetic_stations=args.synthetic_stations,
                     n_cells=args.n_cells,
+                    scorer=args.scorer,
                 )
             )
         except Exception as exc:  # noqa: BLE001
@@ -454,6 +482,7 @@ def main() -> int:
                     "status": f"failed: {exc}",
                 }
             )
+        gc.collect()
 
     FIG_ROOT.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(FIG_ROOT / "summary.csv", index=False)

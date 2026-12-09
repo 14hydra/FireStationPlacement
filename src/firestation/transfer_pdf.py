@@ -5,7 +5,9 @@ Megacities only have point travel times (Kolesar). The part that *does* transfer
 the empirical **trip spread**: recorded_time / point_time ratios by regime
 (rush × route-length bin), learned on London 2024 holdout-style trips.
 
-Use for Monte Carlo scoring of megacity layouts — not for the placement solver.
+Used for:
+  * Monte Carlo scoring of megacity layouts
+  * PDF-adjusted placement travel matrices (``kolesar_pdf`` / ``kolesar_pdf_p80`` scorers)
 """
 
 from __future__ import annotations
@@ -84,7 +86,7 @@ def fit_kolesar_ratio_pdf(
         "note": (
             "Transferable slice of the street PDF simulator: empirical drive_s / Kolesar "
             "ratios by rush × length bin on London 2024 (placement-like trips when available). "
-            "For megacity Monte Carlo scoring only — not a placement scorer."
+            "Used to score megacity layouts and to build PDF-adjusted Kolesar travel matrices."
         ),
         "kolesar": kol.to_dict(),
         "dist_edges": edges.astype(float),
@@ -107,6 +109,75 @@ def load_pdf(path: Path = DEFAULT_PATH) -> dict[str, Any]:
     import joblib
 
     return joblib.load(path)
+
+
+def regime_ratio_stats(bundle: dict[str, Any]) -> dict[str, dict[int, float]]:
+    """Per-regime mean / median / p80 of London residual ratios."""
+    pools = {int(k): np.asarray(v, dtype=float) for k, v in bundle["pools"].items()}
+    fallback = np.concatenate(list(pools.values())) if pools else np.array([1.0])
+    out: dict[str, dict[int, float]] = {"mean": {}, "p50": {}, "p80": {}}
+    keys = sorted(pools) or [-1]
+    for rg in keys:
+        pool = pools.get(rg, fallback)
+        out["mean"][rg] = float(np.mean(pool))
+        out["p50"][rg] = float(np.median(pool))
+        out["p80"][rg] = float(np.quantile(pool, 0.80))
+    # ensure fallback key for unseen regimes
+    out["mean"][-1] = float(np.mean(fallback))
+    out["p50"][-1] = float(np.median(fallback))
+    out["p80"][-1] = float(np.quantile(fallback, 0.80))
+    return out
+
+
+def scale_point_times(
+    point_s: np.ndarray,
+    hour: np.ndarray | float,
+    bundle: dict[str, Any],
+    *,
+    statistic: str = "mean",
+) -> np.ndarray:
+    """Multiply point drive times by regime ratio mean / p50 / p80."""
+    if statistic not in {"mean", "p50", "p80"}:
+        raise ValueError("statistic must be mean|p50|p80")
+    point = np.asarray(point_s, dtype=float)
+    if np.isscalar(hour):
+        hour_arr = np.full(point.shape, float(hour))
+    else:
+        hour_arr = np.asarray(hour, dtype=float)
+        if hour_arr.shape != point.shape:
+            hour_arr = np.broadcast_to(hour_arr, point.shape)
+    edges = np.asarray(bundle["dist_edges"], dtype=float)
+    reg = regime_ids(point.ravel(), hour_arr.ravel(), edges)
+    stats = regime_ratio_stats(bundle)[statistic]
+    fallback = float(stats.get(-1, 1.0))
+    max_rg = int(reg.max()) if len(reg) else 0
+    table = np.full(max_rg + 1, fallback, dtype=float)
+    for k, v in stats.items():
+        if k >= 0 and k <= max_rg:
+            table[k] = float(v)
+    scales = table[reg].reshape(point.shape)
+    return np.clip(point * scales, DRIVE_LO, DRIVE_HI)
+
+
+def scale_drive_matrix(
+    T: np.ndarray,
+    bundle: dict[str, Any],
+    *,
+    hour: float = 12.0,
+    statistic: str = "mean",
+    rush_mix: float = 0.25,
+) -> np.ndarray:
+    """PDF-adjust a candidate×cell drive matrix.
+
+    Default: blend midday (hour=12) with rush (hour=8) so placement sees some congestion
+    mass without needing a full day simulation. ``rush_mix`` in [0, 1].
+    """
+    T = np.asarray(T, dtype=float)
+    mid = scale_point_times(T, hour, bundle, statistic=statistic)
+    if rush_mix <= 0:
+        return mid
+    rush = scale_point_times(T, 8.0, bundle, statistic=statistic)
+    return (1.0 - rush_mix) * mid + rush_mix * rush
 
 
 def sample_ratios(
