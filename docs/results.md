@@ -64,7 +64,7 @@ Asked for at the second eMentor meeting. Source: `scripts/travel_time_distributi
 
 So the 60 s / 37 s figures are about a fifth of a typical drive. That is large for a single trip; placement uses the
 *change* in time between layouts, where an error tied to the address (an unusual access, a slow last street) appears on
-both sides and should largely cancel (argued, not tested directly; the 2014 closure and relocation tests are the direct checks).
+both sides and should largely cancel (argued, not tested directly; the 2014 closure test is the direct check; the relocation test, 3.4, failed).
 
 **Distribution (placement trips, July to December 2025, 44,847 trips):**
 
@@ -648,6 +648,47 @@ the 73 s new-site turnout). Silvertown shows the difference: the most damage per
 The ranking of which station to reopen today cannot be told apart from chance with 10 stations, so it is
 not validated. The last row is optimistic: the dispatch model was improved while watching this test.
 
+### 3.4 Test A: real engine relocations, 2013-2023 (fixed prediction, run once 2026-12-06) — FAILED
+
+Prediction and pass marks fixed on 2026-11-11 (`docs/prediction_relocations_and_late_2026.md`, committed c8bfc0a before
+any event-area attendance was looked at). Source: `scripts/relocation_test.py`, `data/figures/validation/relocations/`
+(result.json, relocation_test.csv; predictions committed beforehand in predicted.csv, and the run reproduced them exactly).
+The code check passed first (2014 closures reproduced: recorded +70.5 s, LightGBM busy +67.5 s). While each station was
+rebuilt its engine worked from a nearby station; effect = change in average first-engine attendance in the station's
+area (difference in differences against the rest of London). Primary model: pre-2014 LightGBM with busy engines.
+
+| Event | Station, engine worked from | km | Calls | Recorded (s) [95 %] | Predicted, LightGBM busy | Error |
+|---|---|---:|---:|---|---:|---:|
+| 1 | Leytonstone, Leyton | 1.8 | 608 | +76.7 [62, 91] | +48.5 | -28 |
+| 2 | Shadwell, Poplar | 2.8 | 398 | +66.0 [48, 82] | +53.3 | -13 |
+| 3 | Purley, Mitcham | 8.0 | 362 | +162.6 [144, 182] | +158.4 | -4 |
+| 4 | Dockhead, Deptford | 3.1 | 324 | +24.8 [10, 40] | **-32.1** | -57 |
+| 5 | Plaistow, Stratford | 2.9 | 1,030 | +74.2 [60, 89] | +72.6 | -2 |
+| 6 | Deptford, New Cross | 1.7 | 1,341 | -11.5 [-27, +4] | **+74.9** | +86 |
+| 7 (reported) | Dagenham, Barking and elsewhere | 5.7 | 1,295 | +128.2 [119, 139] | +92.1 | -36 |
+| 8 (reported) | Lee Green, Lewisham (current model) | 1.8 | 562 | +86.0 [73, 99] | +68.0 | -18 |
+
+| Pass mark (events 1-6) | Needed | Result |
+|---|---|---|
+| 1. Direction, events with a clear recorded effect | same sign in all 5 | **fail**: Dockhead predicted faster, recorded slower |
+| 2. Overall size | inside recorded 49.4 s [42.4, 56.9] | **fail**: predicted 67.1 s |
+| 3. Error per event | 20 s or less | **fail**: 31.7 s |
+
+All other models fail all three marks as well (error per event 24.6-34.0 s). None beats LightGBM busy by the 5 s needed to
+claim it predicts real moves better.
+
+Reading:
+- **Test A failed.** Part 2's gains stay a modelled result; this test does not add real-world support for them. Reported
+  as fixed, whatever it showed.
+- The failure is concentrated in the two events that overlap each other (noticed after the run, so an explanation, not a
+  result): Dockhead's "before" window has Deptford closed, and Deptford's "after" window has Dockhead's engine working from
+  Deptford. Both large misses (-57 s and +86 s) are in this pair, and they push the overall prediction too high (mark 2).
+- In the other four scored events the predictions are close (errors -28, -13, -4, -2 s), including the largest move
+  (Purley to Mitcham, +163 s recorded, +158 s predicted). Dropping events after seeing results is not allowed by the fixed
+  method, so this is not a pass; it says where the models go wrong (overlapping moves), not that they work.
+- The direction of the errors on the clean events is mostly too small (models under-predict how much slower an area gets),
+  consistent with the 2014 test (+67.5 predicted against +70.5 recorded).
+
 ---
 
 ## 4. Choosing the objective
@@ -1021,7 +1062,9 @@ Reading:
 
 ### 5.7 Does the outer-London model error shrink the Part 2 saving?
 
-Source: `scripts/outer_error_check.py`, `data/figures/placement/outer_error/`. 2025 recorded data only.
+Source: `scripts/outer_error_check.py`, `data/figures/placement/outer_error/`. 2025 recorded data only. Numbers from the
+2026-11-23 rerun (commit 868fbf9), which scores the production model without its in-sample regime correction (that
+correction was not fitted out of sample); the never-seen-stations model and the responder shares are unchanged by this.
 
 The model under-predicts recorded attendance in outer London (5.2: +28 s beyond 20 km; +26.5 s in the target boroughs'
 station grounds against +15.7 s elsewhere). A saving is the difference between two modelled times, so a fixed offset cancels.
@@ -1033,23 +1076,23 @@ from resampling trips):
 
 | Trips | n | Recorded minus model (s) | Slope, production model | Slope, never-seen-stations model |
 |---|---:|---:|---|---|
-| Target boroughs | 12,497 | +17.8 | 1.00 [0.98, 1.02] | 0.96 [0.94, 0.98] |
-| Rest of London | 75,440 | +13.9 | 1.01 [1.00, 1.02] | 0.94 [0.93, 0.94] |
+| Target boroughs | 12,497 | +18.2 | 0.99 [0.97, 1.01] | 0.96 [0.94, 0.98] |
+| Rest of London | 75,440 | +15.3 | 0.99 [0.98, 1.00] | 0.94 [0.93, 0.94] |
 
-In the target boroughs the offset is the same at every trip length (+18, +20, +16, +15, +20 s across the five fifths of
-modelled time). Per borough the slope is 0.97 to 1.07. Who responds: the local station sent the first engine on 74.9 % of
+In the target boroughs the offset is the same at every trip length (+21, +18, +18, +12, +22 s across the five fifths of
+modelled time). Per borough the slope is 0.96 to 1.08. Who responds: the local station sent the first engine on 74.9 % of
 target-borough calls against 76.0 % modelled (ratio 0.986; rest of London 68.6 % against 68.1 %).
 
 Scaling the target-borough savings by slope x ratio (a rough first-order check, not a re-score):
 
 | Layout | Modelled (L / R / K) | Adjusted, production slope | Adjusted, never-seen slope |
 |---|---|---|---|
-| Targeted up to 10 | -11.9 / -12.0 / -9.8 | -11.8 / -11.9 / -9.7 | -11.3 / -11.4 / -9.3 |
-| Targeted up to 20 | -15.2 / -17.2 / -14.1 | -15.0 / -17.0 / -13.9 | -14.4 / -16.3 / -13.4 |
-| Rule B re-optimised 10 | -12.2 / -14.3 / -10.8 | -12.0 / -14.1 / -10.7 | -11.6 / -13.6 / -10.3 |
+| Targeted up to 10 | -11.9 / -12.0 / -9.8 | -11.7 / -11.7 / -9.6 | -11.3 / -11.4 / -9.3 |
+| Targeted up to 20 | -15.2 / -17.2 / -14.1 | -14.8 / -16.8 / -13.8 | -14.4 / -16.3 / -13.4 |
+| Rule B re-optimised 10 | -12.2 / -14.3 / -10.8 | -11.9 / -14.0 / -10.6 | -11.6 / -13.6 / -10.3 |
 
-Reading: the outer-London error is mostly a fixed offset of about 18 s on the drive, plus about 9 s from dispatch and other
-causes, and it shrinks the saving by 1 to 5 %. Absolute times in outer London are optimistic; the changes are not. Limits:
+Reading: the outer-London error is mostly a fixed offset of about 18 s on the drive, plus about 8 s from dispatch and other
+causes, and it shrinks the saving by 2 to 5 %. Absolute times in outer London are optimistic; the changes are not. Limits:
 the slope is across trips, not a before-and-after test of a moved station; part of the offset may belong to particular
 stations (Woodford +52 s, 5.2), and a new site's offset is unknown. The 2026 test repeats the slope check as a fixed
 prediction (`docs/prediction_2026.md`).
@@ -1203,9 +1246,9 @@ fixed); "new engines" adds one per station. Calls over 6 minutes in the 5 target
 | Main layout, Move 10 (5.8) | -504 / -545 / -402 | 0.0 / +0.1 / +0.4 | -635 / -667 / -497 |
 | Move 10, aimed at the call count | -509 / -520 / -436 | 0.0 / +0.6 / +0.4 | -662 / -658 / -585 |
 | Move 20, aimed at the call count (12 moved) | -618 / -645 / -543 | 0.0 / +0.6 / 0.0 | -869 / -873 / -767 |
-| Add 5, engines from elsewhere, aimed at averages (from 2026-11-15) | -583 / -627 / -592 | **+14.8 / +14.4 / +12.9** (Hounslow) | -462 / -503 / -528 |
+| Add 5, engines from elsewhere, aimed at averages (5.10) | -583 / -627 / -592 | **+14.8 / +14.4 / +12.9** (Hounslow) | -462 / -503 / -528 |
 | Add 5, engines from elsewhere, aimed at the call count | **-680 / -688 / -628** | 0.0 / +0.4 / 0.0 | -729 / -742 / -703 |
-| Add 5, new engines, aimed at averages (from 2026-11-15) | -759 / -795 / -720 | 0.0 / 0.0 / 0.0 | -971 / -999 / -916 |
+| Add 5, new engines, aimed at averages (5.10) | -759 / -795 / -720 | 0.0 / 0.0 / 0.0 | -971 / -999 / -916 |
 | Add 5, new engines, aimed at the call count | **-833 / -863 / -766** | 0.0 / 0.0 / 0.0 | -886 / -914 / -820 |
 
 - Aiming the 10 moves at the call count instead of averages barely changes the result (-509 vs -504, LightGBM): moving
@@ -1268,6 +1311,40 @@ Over 8 and 10 minutes, 5 target boroughs (main layout): simulator -269 [-312, -2
   on average -10.3 points (worst -44). They are in Enfield (908), Havering (603), Barking and Dagenham (539), Redbridge
   (226), Hillingdon (160) and Waltham Forest (77). Part 2's "no borough worse" protects borough averages, not every street;
   the maps make this visible, and it should be stated alongside the headline.
+
+### 5.10 Can all 5 target boroughs get under a 6-minute average? (exploratory, after Part 2, 2026-11-15)
+
+Source: `scripts/explore_all_targets_under_6min.py`, `data/figures/placement/all_targets_6min/` (scores.csv, layouts,
+summary.json, all_targets_6min.png). Not pre-registered; nothing here changes 5.8. A borough is "under 6 minutes" when its
+recorded 2024 average + the modelled change is below 360 s (the reading of 5.8). Searched on 2024 demand with LightGBM and
+busy engines; scored on 2025 calls under LightGBM / road Kolesar / straight-line Kolesar.
+
+- **Move up to k stations** (k = 5 to 40), same engines, with Part 2's protections (no borough average worse, London
+  average and slowest 10 % no worse). Objective: total seconds the 5 boroughs sit over 360 s.
+- **Add n stations, closing none** (greedy, one at a time) until every target borough is under 360 s. "Engines from
+  elsewhere": each new station takes the second engine of the nearest two-engine station. "New engines": one new engine each.
+
+Average first-engine attendance (s), LightGBM (road / Kolesar for the deciding rows):
+
+| Layout | Hillingdon | Havering | Enfield | Bromley | Redbridge | All under 360 s | Worst other borough |
+|---|---:|---:|---:|---:|---:|---|---|
+| Recorded 2024 | 384.5 | 371.4 | 366.5 | 366.1 | 358.3 | no | |
+| Move 5 | 379.1 | 362.3 | 361.8 | 362.2 | 358.3 | no | 0.0 s |
+| Move 10 to 40 (search stops at 7 moves) | **379.1** | 354.2 | 361.8 | 358.5 | 352.0 | no | 0.0 s |
+| Add 4, new engines | 364.9 | 338.7 | 342.4 | 348.1 | 358.3 | no | 0.0 s |
+| Add 5, engines from elsewhere | 353.2 | 339.7 | 344.1 | 348.1 | 358.3 | **yes** (all 3 models) | **+15.7 s** (Hounslow; road +15.3, Kolesar +13.7) |
+| Add 5, new engines | 347.5 | 338.7 | 342.4 | 348.1 | 358.3 | **yes** (all 3 models) | 0.0 s |
+
+- **Moving stations cannot do it.** However many moves are allowed, the protected search stops after 7 and Hillingdon
+  stays at about 379 s (379.1 / 378.7 / 379.6); Enfield also stays just over (361.8 / 359.5 / 362.1). Any further move that
+  helps Hillingdon makes another borough slower.
+- **Adding 5 stations does it, under all three models.** With 5 new engines no other borough gets slower and London's
+  average improves by 4.0 s (3.8-4.3). The fifth station is the one that brings Hillingdon under (364.9 to 347.5).
+- With engines taken from elsewhere it also gets all 5 under, but Hounslow becomes 13.7-15.7 s slower, breaking the
+  no-borough-worse rule; the call-count search in 5.9 finds a version with no borough worse (cutting 628-688 slow calls)
+  but it was not aimed at the averages.
+- Land, cost and staffing of new stations are not modelled; borough averages here are recorded 2024 + modelled change,
+  scored on 2025, not a 2026 test.
 
 ---
 
