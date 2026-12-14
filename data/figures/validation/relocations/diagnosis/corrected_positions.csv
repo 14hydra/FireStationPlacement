@@ -1,0 +1,9 @@
+station,event,set,recorded_s,lo,hi,as tested: lightgbm / free,corrected: lightgbm / free,as tested: lightgbm / busy,corrected: lightgbm / busy,as tested: kolesar(road_km) / free,corrected: kolesar(road_km) / free,as tested: kolesar(road_km) / busy,corrected: kolesar(road_km) / busy,as tested: kolesar(crow_km) / free,corrected: kolesar(crow_km) / free,as tested: kolesar(crow_km) / busy,corrected: kolesar(crow_km) / busy
+LEYTONSTONE,1,scored,76.7,62.45,90.88,64.4,64.4,48.5,48.4,58.2,58.3,43.3,43.3,82.2,82.2,56.4,56.4
+SHADWELL,2,scored,66.0,48.18,82.09,63.1,63.1,53.3,54.9,65.1,65.1,50.1,51.0,84.1,84.1,65.2,74.9
+PURLEY,3,scored,162.59,144.08,182.37,186.9,186.9,158.4,158.3,181.9,181.9,151.2,151.2,183.7,183.7,150.7,150.7
+DOCKHEAD,4,scored,24.82,10.43,39.77,-11.0,8.6,-32.1,10.4,-4.9,10.3,-22.2,9.5,-8.1,7.1,-16.0,15.3
+PLAISTOW,5,scored,74.24,59.77,89.47,68.0,67.8,72.6,72.3,78.4,78.3,79.9,79.7,69.2,69.0,66.0,65.8
+DEPTFORD,6,scored,-11.48,-27.47,3.69,63.3,-1.1,74.9,-10.4,68.7,-1.1,79.2,-7.6,53.4,-0.9,64.5,-7.2
+DAGENHAM,7,reported,128.17,118.52,138.93,107.5,107.5,92.0,92.0,101.6,101.6,89.7,89.7,114.7,114.7,98.4,98.4
+LEE GREEN,8,reported,86.03,72.88,98.63,83.5,83.5,68.0,68.0,80.2,80.2,63.3,63.3,71.3,71.3,56.8,56.8

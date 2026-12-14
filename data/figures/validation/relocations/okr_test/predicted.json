@@ -1,0 +1,114 @@
+{
+ "primary": "lightgbm / busy",
+ "area_cells": 5,
+ "control_cells": 1907,
+ "area_cells_shared_with_test_a": {},
+ "calls": {
+  "during": 764,
+  "soon after": 361,
+  "all home": 414
+ },
+ "true positions": {
+  "average": {
+   "lightgbm / free": 77.27,
+   "lightgbm / busy": 70.94,
+   "kolesar(road_km) / free": 50.54,
+   "kolesar(road_km) / busy": 51.47,
+   "kolesar(crow_km) / free": 48.06,
+   "kolesar(crow_km) / busy": 46.64
+  },
+  "per_window": {
+   "soon after": {
+    "lightgbm / free": 75.35,
+    "lightgbm / busy": 65.81,
+    "kolesar(road_km) / free": 48.31,
+    "kolesar(road_km) / busy": 46.18,
+    "kolesar(crow_km) / free": 46.08,
+    "kolesar(crow_km) / busy": 41.05
+   },
+   "all home": {
+    "lightgbm / free": 79.19,
+    "lightgbm / busy": 76.07,
+    "kolesar(road_km) / free": 52.77,
+    "kolesar(road_km) / busy": 56.76,
+    "kolesar(crow_km) / free": 50.04,
+    "kolesar(crow_km) / busy": 52.22
+   }
+  },
+  "engines_away": {
+   "soon after": {
+    "cmp": [
+     "DEPTFORD",
+     "DAGENHAM",
+     "LEYTONSTONE",
+     "SHADWELL",
+     "PURLEY",
+     "DOCKHEAD"
+    ],
+    "during": [
+     "PLAISTOW",
+     "DEPTFORD",
+     "OLD KENT ROAD"
+    ]
+   },
+   "all home": {
+    "cmp": [],
+    "during": [
+     "PLAISTOW",
+     "DEPTFORD",
+     "OLD KENT ROAD"
+    ]
+   }
+  }
+ },
+ "positions as logged": {
+  "average": {
+   "lightgbm / free": -0.19,
+   "lightgbm / busy": 1.39,
+   "kolesar(road_km) / free": -0.15,
+   "kolesar(road_km) / busy": 1.62,
+   "kolesar(crow_km) / free": -0.08,
+   "kolesar(crow_km) / busy": 0.02
+  },
+  "per_window": {
+   "soon after": {
+    "lightgbm / free": -0.21,
+    "lightgbm / busy": -0.37,
+    "kolesar(road_km) / free": -0.15,
+    "kolesar(road_km) / busy": -0.35,
+    "kolesar(crow_km) / free": -0.1,
+    "kolesar(crow_km) / busy": 0.0
+   },
+   "all home": {
+    "lightgbm / free": -0.17,
+    "lightgbm / busy": 3.14,
+    "kolesar(road_km) / free": -0.15,
+    "kolesar(road_km) / busy": 3.59,
+    "kolesar(crow_km) / free": -0.05,
+    "kolesar(crow_km) / busy": 0.04
+   }
+  },
+  "engines_away": {
+   "soon after": {
+    "cmp": [
+     "DEPTFORD",
+     "DAGENHAM",
+     "LEYTONSTONE",
+     "SHADWELL",
+     "PURLEY"
+    ],
+    "during": [
+     "PLAISTOW",
+     "DEPTFORD"
+    ]
+   },
+   "all home": {
+    "cmp": [],
+    "during": [
+     "PLAISTOW",
+     "DEPTFORD"
+    ]
+   }
+  }
+ }
+}

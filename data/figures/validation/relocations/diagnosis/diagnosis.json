@@ -1,0 +1,407 @@
+{
+ "status": "after-the-fact diagnosis; Test A's official result stays FAILED",
+ "okr_engine_at_deptford": [
+  "2013-10-14",
+  "2015-03-24"
+ ],
+ "dockhead_engine_at_deptford": [
+  "2015-03-21",
+  "2016-05-10"
+ ],
+ "deptford_engine_at_new_cross_until": "2016-05-09",
+ "code_check_gap_s": 0.005,
+ "overall_recorded": [
+  49.44,
+  42.39,
+  56.86
+ ],
+ "dockhead_recorded_per_window": {
+  "DOCKHEAD before": 1.3,
+  "DOCKHEAD after": 48.3
+ },
+ "scores": {
+  "as tested": {
+   "lightgbm / free": {
+    "signs_ok": false,
+    "overall_pred_s": 69.7,
+    "mae_s": 26.1
+   },
+   "lightgbm / busy": {
+    "signs_ok": false,
+    "overall_pred_s": 67.1,
+    "mae_s": 31.7
+   },
+   "kolesar(road_km) / free": {
+    "signs_ok": false,
+    "overall_pred_s": 73.5,
+    "mae_s": 25.5
+   },
+   "kolesar(road_km) / busy": {
+    "signs_ok": false,
+    "overall_pred_s": 69.5,
+    "mae_s": 34.0
+   },
+   "kolesar(crow_km) / free": {
+    "signs_ok": false,
+    "overall_pred_s": 71.4,
+    "mae_s": 24.6
+   },
+   "kolesar(crow_km) / busy": {
+    "signs_ok": false,
+    "overall_pred_s": 65.0,
+    "mae_s": 26.3
+   }
+  },
+  "busy flag only": {
+   "lightgbm / free": {
+    "signs_ok": false,
+    "overall_pred_s": 69.7,
+    "mae_s": 26.1
+   },
+   "lightgbm / busy": {
+    "signs_ok": false,
+    "overall_pred_s": 67.1,
+    "mae_s": 31.7
+   },
+   "kolesar(road_km) / free": {
+    "signs_ok": false,
+    "overall_pred_s": 73.5,
+    "mae_s": 25.5
+   },
+   "kolesar(road_km) / busy": {
+    "signs_ok": false,
+    "overall_pred_s": 69.5,
+    "mae_s": 34.0
+   },
+   "kolesar(crow_km) / free": {
+    "signs_ok": false,
+    "overall_pred_s": 71.4,
+    "mae_s": 24.6
+   },
+   "kolesar(crow_km) / busy": {
+    "signs_ok": false,
+    "overall_pred_s": 65.0,
+    "mae_s": 26.3
+   }
+  },
+  "positions corrected": {
+   "lightgbm / free": {
+    "signs_ok": true,
+    "overall_pred_s": 50.0,
+    "mae_s": 12.1
+   },
+   "lightgbm / busy": {
+    "signs_ok": true,
+    "overall_pred_s": 42.5,
+    "mae_s": 10.2
+   },
+   "kolesar(road_km) / free": {
+    "signs_ok": true,
+    "overall_pred_s": 51.6,
+    "mae_s": 11.3
+   },
+   "kolesar(road_km) / busy": {
+    "signs_ok": true,
+    "overall_pred_s": 43.4,
+    "mae_s": 14.1
+   },
+   "kolesar(crow_km) / free": {
+    "signs_ok": true,
+    "overall_pred_s": 54.7,
+    "mae_s": 13.1
+   },
+   "kolesar(crow_km) / busy": {
+    "signs_ok": true,
+    "overall_pred_s": 44.7,
+    "mae_s": 10.6
+   }
+  }
+ },
+ "networks": {
+  "LEYTONSTONE before": {
+   "comparison": [
+    "PLAISTOW",
+    "DEPTFORD",
+    "OLD KENT ROAD"
+   ],
+   "during": [
+    "LEYTONSTONE",
+    "SHADWELL",
+    "PURLEY",
+    "DOCKHEAD",
+    "DEPTFORD",
+    "DAGENHAM"
+   ],
+   "predicted": {
+    "lightgbm / free": 64.3,
+    "lightgbm / busy": 49.5,
+    "kolesar(road_km) / free": 57.8,
+    "kolesar(road_km) / busy": 44.4,
+    "kolesar(crow_km) / free": 82.8,
+    "kolesar(crow_km) / busy": 58.5
+   }
+  },
+  "LEYTONSTONE after": {
+   "comparison": [],
+   "during": [
+    "LEYTONSTONE",
+    "SHADWELL",
+    "PURLEY",
+    "DOCKHEAD",
+    "DEPTFORD",
+    "DAGENHAM"
+   ],
+   "predicted": {
+    "lightgbm / free": 64.5,
+    "lightgbm / busy": 47.4,
+    "kolesar(road_km) / free": 58.7,
+    "kolesar(road_km) / busy": 42.2,
+    "kolesar(crow_km) / free": 81.7,
+    "kolesar(crow_km) / busy": 54.4
+   }
+  },
+  "SHADWELL before": {
+   "comparison": [
+    "PLAISTOW",
+    "DEPTFORD",
+    "OLD KENT ROAD"
+   ],
+   "during": [
+    "LEYTONSTONE",
+    "SHADWELL",
+    "PURLEY",
+    "DOCKHEAD",
+    "DEPTFORD",
+    "DAGENHAM"
+   ],
+   "predicted": {
+    "lightgbm / free": 62.9,
+    "lightgbm / busy": 55.5,
+    "kolesar(road_km) / free": 64.3,
+    "kolesar(road_km) / busy": 51.2,
+    "kolesar(crow_km) / free": 83.3,
+    "kolesar(crow_km) / busy": 72.9
+   }
+  },
+  "SHADWELL after": {
+   "comparison": [],
+   "during": [
+    "LEYTONSTONE",
+    "SHADWELL",
+    "PURLEY",
+    "DOCKHEAD",
+    "DEPTFORD",
+    "DAGENHAM"
+   ],
+   "predicted": {
+    "lightgbm / free": 63.3,
+    "lightgbm / busy": 54.4,
+    "kolesar(road_km) / free": 65.9,
+    "kolesar(road_km) / busy": 50.7,
+    "kolesar(crow_km) / free": 85.0,
+    "kolesar(crow_km) / busy": 76.9
+   }
+  },
+  "PURLEY before": {
+   "comparison": [
+    "PLAISTOW",
+    "DEPTFORD",
+    "OLD KENT ROAD"
+   ],
+   "during": [
+    "LEYTONSTONE",
+    "SHADWELL",
+    "PURLEY",
+    "DOCKHEAD",
+    "DEPTFORD",
+    "DAGENHAM"
+   ],
+   "predicted": {
+    "lightgbm / free": 186.7,
+    "lightgbm / busy": 159.1,
+    "kolesar(road_km) / free": 181.9,
+    "kolesar(road_km) / busy": 151.2,
+    "kolesar(crow_km) / free": 184.3,
+    "kolesar(crow_km) / busy": 151.2
+   }
+  },
+  "PURLEY after": {
+   "comparison": [],
+   "during": [
+    "LEYTONSTONE",
+    "SHADWELL",
+    "PURLEY",
+    "DOCKHEAD",
+    "DEPTFORD",
+    "DAGENHAM"
+   ],
+   "predicted": {
+    "lightgbm / free": 187.1,
+    "lightgbm / busy": 157.6,
+    "kolesar(road_km) / free": 181.9,
+    "kolesar(road_km) / busy": 151.1,
+    "kolesar(crow_km) / free": 183.2,
+    "kolesar(crow_km) / busy": 150.1
+   }
+  },
+  "DOCKHEAD before": {
+   "comparison": [
+    "LEYTONSTONE",
+    "SHADWELL",
+    "PURLEY",
+    "DOCKHEAD",
+    "DEPTFORD",
+    "DAGENHAM"
+   ],
+   "during": [
+    "LEYTONSTONE",
+    "SHADWELL",
+    "PURLEY",
+    "DOCKHEAD",
+    "DEPTFORD"
+   ],
+   "predicted": {
+    "lightgbm / free": -0.0,
+    "lightgbm / busy": 0.2,
+    "kolesar(road_km) / free": -0.0,
+    "kolesar(road_km) / busy": 0.2,
+    "kolesar(crow_km) / free": -0.1,
+    "kolesar(crow_km) / busy": 0.2
+   }
+  },
+  "DOCKHEAD after": {
+   "comparison": [],
+   "during": [
+    "LEYTONSTONE",
+    "SHADWELL",
+    "PURLEY",
+    "DOCKHEAD",
+    "DEPTFORD"
+   ],
+   "predicted": {
+    "lightgbm / free": 17.3,
+    "lightgbm / busy": 20.5,
+    "kolesar(road_km) / free": 20.6,
+    "kolesar(road_km) / busy": 18.9,
+    "kolesar(crow_km) / free": 14.2,
+    "kolesar(crow_km) / busy": 30.3
+   }
+  },
+  "PLAISTOW after": {
+   "comparison": [
+    "LEYTONSTONE",
+    "SHADWELL",
+    "PURLEY",
+    "DOCKHEAD",
+    "DEPTFORD",
+    "DAGENHAM"
+   ],
+   "during": [
+    "PLAISTOW",
+    "DEPTFORD",
+    "OLD KENT ROAD"
+   ],
+   "predicted": {
+    "lightgbm / free": 67.8,
+    "lightgbm / busy": 72.3,
+    "kolesar(road_km) / free": 78.3,
+    "kolesar(road_km) / busy": 79.7,
+    "kolesar(crow_km) / free": 69.0,
+    "kolesar(crow_km) / busy": 65.8
+   }
+  },
+  "DEPTFORD after": {
+   "comparison": [
+    "SHADWELL",
+    "PURLEY",
+    "DOCKHEAD",
+    "DEPTFORD"
+   ],
+   "during": [
+    "LEYTONSTONE",
+    "PLAISTOW",
+    "DEPTFORD",
+    "DAGENHAM",
+    "OLD KENT ROAD"
+   ],
+   "predicted": {
+    "lightgbm / free": -1.1,
+    "lightgbm / busy": -10.4,
+    "kolesar(road_km) / free": -1.1,
+    "kolesar(road_km) / busy": -7.6,
+    "kolesar(crow_km) / free": -0.9,
+    "kolesar(crow_km) / busy": -7.2
+   }
+  },
+  "DAGENHAM before": {
+   "comparison": [
+    "PLAISTOW",
+    "DEPTFORD",
+    "OLD KENT ROAD"
+   ],
+   "during": [
+    "LEYTONSTONE",
+    "SHADWELL",
+    "PURLEY",
+    "DOCKHEAD",
+    "DEPTFORD",
+    "DAGENHAM"
+   ],
+   "predicted": {
+    "lightgbm / free": 113.0,
+    "lightgbm / busy": 101.0,
+    "kolesar(road_km) / free": 107.0,
+    "kolesar(road_km) / busy": 98.5,
+    "kolesar(crow_km) / free": 119.7,
+    "kolesar(crow_km) / busy": 107.9
+   }
+  },
+  "DAGENHAM after": {
+   "comparison": [],
+   "during": [
+    "LEYTONSTONE",
+    "SHADWELL",
+    "PURLEY",
+    "DOCKHEAD",
+    "DEPTFORD",
+    "DAGENHAM"
+   ],
+   "predicted": {
+    "lightgbm / free": 102.0,
+    "lightgbm / busy": 83.0,
+    "kolesar(road_km) / free": 96.3,
+    "kolesar(road_km) / busy": 80.8,
+    "kolesar(crow_km) / free": 109.7,
+    "kolesar(crow_km) / busy": 88.9
+   }
+  },
+  "LEE GREEN before": {
+   "comparison": [],
+   "during": [
+    "LEE GREEN"
+   ],
+   "predicted": {
+    "lightgbm / free": 81.9,
+    "lightgbm / busy": 68.9,
+    "kolesar(road_km) / free": 79.4,
+    "kolesar(road_km) / busy": 64.5,
+    "kolesar(crow_km) / free": 70.5,
+    "kolesar(crow_km) / busy": 57.6
+   }
+  },
+  "LEE GREEN after": {
+   "comparison": [],
+   "during": [
+    "LEE GREEN"
+   ],
+   "predicted": {
+    "lightgbm / free": 85.1,
+    "lightgbm / busy": 67.2,
+    "kolesar(road_km) / free": 81.0,
+    "kolesar(road_km) / busy": 62.2,
+    "kolesar(crow_km) / free": 72.1,
+    "kolesar(crow_km) / busy": 56.1
+   }
+  }
+ }
+}

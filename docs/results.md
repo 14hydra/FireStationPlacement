@@ -64,7 +64,7 @@ Asked for at the second eMentor meeting. Source: `scripts/travel_time_distributi
 
 So the 60 s / 37 s figures are about a fifth of a typical drive. That is large for a single trip; placement uses the
 *change* in time between layouts, where an error tied to the address (an unusual access, a slow last street) appears on
-both sides and should largely cancel (argued, not tested directly; the 2014 closure test is the direct check; the relocation test, 3.4, failed).
+both sides and should largely cancel (argued, not tested directly; the 2014 closure test is the direct check; the relocation test, 3.4, failed, and 3.5 explains why).
 
 **Distribution (placement trips, July to December 2025, 44,847 trips):**
 
@@ -680,14 +680,69 @@ claim it predicts real moves better.
 Reading:
 - **Test A failed.** Part 2's gains stay a modelled result; this test does not add real-world support for them. Reported
   as fixed, whatever it showed.
-- The failure is concentrated in the two events that overlap each other (noticed after the run, so an explanation, not a
-  result): Dockhead's "before" window has Deptford closed, and Deptford's "after" window has Dockhead's engine working from
-  Deptford. Both large misses (-57 s and +86 s) are in this pair, and they push the overall prediction too high (mark 2).
+- The two large misses (-57 s and +86 s) are Dockhead and Deptford, and they push the overall prediction too high (mark 2).
+  **Cause found on 2026-12-13 (3.5): the test had the wrong engine positions for these two events.** (An earlier version of
+  this section blamed unmodelled overlapping moves. That was wrong: the test did model overlaps.)
 - In the other four scored events the predictions are close (errors -28, -13, -4, -2 s), including the largest move
   (Purley to Mitcham, +163 s recorded, +158 s predicted). Dropping events after seeing results is not allowed by the fixed
-  method, so this is not a pass; it says where the models go wrong (overlapping moves), not that they work.
+  method, so this is not a pass.
 - The direction of the errors on the clean events is mostly too small (models under-predict how much slower an area gets),
   consistent with the 2014 test (+67.5 predicted against +70.5 recorded).
+
+### 3.5 Why Test A missed Dockhead and Deptford (after the fact, 2026-12-13; Test A stays a fail)
+
+Source: `scripts/diagnose_relocation_misses.py`, `data/figures/validation/relocations/diagnosis/` (diagnosis.json,
+corrected_positions.csv, label_check.csv, diagnosis.png).
+
+**Cause: the log gives the wrong station for two engines.** Test A took each engine's position from the mobilisation records'
+"deployed from station". While Old Kent Road and Dockhead were rebuilt, their engines worked from Deptford but were
+logged under their home station.
+
+| Engine | Logged at | Really at | Dates |
+|---|---|---|---|
+| Old Kent Road (E351) | Old Kent Road | Deptford | 14 Oct 2013 to 24 Mar 2015 |
+| Dockhead (E341) | Dockhead until Nov 2015, then Deptford | Deptford | 21 Mar 2015 to 10 May 2016 |
+| Deptford (E361) | New Cross | New Cross | Oct 2013 to 9 May 2016 (Test A ended it on 15 Nov 2015) |
+
+So Deptford station always had an engine, and Old Kent Road was an undetected real relocation.
+
+Evidence, from three separate places:
+- **Trip times.** Trips logged from Old Kent Road in 2014 got *shorter* the further the call was from Old Kent Road, and fit
+  Deptford's site. The same check on every station and half-year with 80+ trips finds only these two stations wrong (4 of
+  2,953 station-half-years), and none from 2017 to July 2026, so the data behind Part 2 shows no such error.
+- **Who attended.** While Deptford's own engine was away, "Old Kent Road" and then "Dockhead" engines were first to about 60 %
+  of calls in Deptford's area; before, each was first to under 10 %.
+- **News reports.** Old Kent Road reopened on 24 March 2015, the same date the trip times give; its crews had worked from
+  Deptford and Dockhead, and Dockhead's crews then moved to Deptford
+  (https://www.se1.news/old-kent-road-fire-station-reopens-as-dockhead-shuts/,
+  https://www.se1.news/dockhead-fire-station-firefighters-move-in-to-new-building/).
+
+**Same method, true positions.** Areas, windows, travel models and recorded effects unchanged. With Test A's positions the
+code gives Test A's predictions to 0.005 s. LightGBM with busy engines:
+
+| Event | Recorded (s) | Predicted, as tested | Predicted, true positions | Error now |
+|---|---:|---:|---:|---:|
+| Leytonstone | +76.7 | +48.5 | +48.4 | -28 |
+| Shadwell | +66.0 | +53.3 | +54.9 | -11 |
+| Purley | +162.6 | +158.4 | +158.3 | -4 |
+| Dockhead | +24.8 | -32.1 | **+10.4** | -14 |
+| Plaistow | +74.2 | +72.6 | +72.3 | -2 |
+| Deptford | -11.5 | +74.9 | **-10.4** | +1 |
+
+Error per event 31.7 s → 10.2 s (all six models: 10.2-14.1 s). Overall +67.1 s → +42.5 s, against +49.4 [42.4, 56.9]
+recorded. Dockhead's direction is now right.
+
+Limits:
+- **Not a pass.** The correction was made after seeing the results. Test A's official result is the fail in 3.4.
+- The overall figure is only just inside the recorded range (42.5 against a lower end of 42.4).
+- Deptford is now a check that nothing changed when nothing moved, not a relocation. The same holds for half of Dockhead:
+  its engine had already moved in the "before" window (recorded +1.3 s, predicted +0.2 s). Against the "after" window,
+  a real move, the model predicts too little: +20.5 s against +48.3 s recorded.
+- The models still predict too little slowing in all five events that got slower.
+- One coding error was found and fixed while writing this: an engine at its temporary base was first counted as a visitor
+  there, which gave Deptford -47.1 s. The fix changes nothing when Test A's own positions are used.
+- **Old Kent Road's own area has not been looked at.** It is a real relocation no test has scored, and its
+  prediction is now fixed in `docs/prediction_old_kent_road.md` (Test C, not yet run).
 
 ---
 
