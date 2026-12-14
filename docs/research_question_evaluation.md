@@ -91,7 +91,9 @@ ISEF judges only this year's new work on continuing projects (Form 7), and every
 4. **Sensitivity of the target rule:** report the 3 and 7 slowest boroughs as a check, clearly labelled as after the fact.
 5. **Rule C:** say plainly that strict non-residential siting halves the gain; show the Rule B layout as the main one.
 6. **Notebook:** record the target rule, its date, the pass marks and the partial pass. Copy the 14-day prediction and its failed result too.
-7. **Poster:** rebuild around A: a map of the 5 boroughs before and after, the three-model bar chart, and the "no borough worse" chart.
+7. **Poster:** done — competition synopsis board is the Part-2 story with filled copy
+   (`scripts/build_synopsis_poster.py`, `docs/synopsis_board_copy.md`): map + three-model chart +
+   no-borough-worse + PASS strip. Part-1 exploratory figures stay in the notebook pack.
 8. **Admin:** Sarp replaces `data/processed/models/travel_time_lfb.joblib` after pulling; check the 12-month rule; wait for LFB's reply.
 
 ## 5. What was done in this session (handoff)

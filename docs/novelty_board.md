@@ -2,6 +2,9 @@
 
 Use plain words. Do **not** lead with “we invented fire-station placement.”
 
+**Primary board:** `data/figures/synopsis_poster/synopsis_poster.png`  
+(filled Part-2 story; copy in `docs/synopsis_board_copy.md`)
+
 ## One-sentence novelty
 
 We learn how London’s streets slow fire engines, check that on a real station closure, write a pass/fail promise *before* seeing 2026, and also show a recorded delay when the local engine looks free but isn’t sent.
@@ -17,15 +20,42 @@ We learn how London’s streets slow fire engines, check that on a real station 
 3. **Streets + a real closure**  
    Travel times use street traits from real LFB trips (not distance alone), and we check against the **2014** closures with a learned dispatch model.
 
+## 60–90 s interview pitch
+
+We asked whether moving a few fire stations can speed up London's five slowest boroughs without making any borough worse. Before looking at 2026, we wrote the targets and pass marks. On January–July 2026 the layout passed under three travel models: 13 to 16 seconds faster in those boroughs, no borough one second or more worse. We also found that on about 13% of calls the local engine looks free but isn't sent — those calls are about two and a half minutes slower, so relocation alone has a ceiling. The main limit: times are modelled; stations have not moved yet.
+
+## Limits to say out loud (interview strength)
+
+- **Test A (real rebuilds) FAILED** on the fixed marks (`docs/results.md` §3.4). Part 2 stays modelled. The miss is
+  concentrated in the overlapping Dockhead–Deptford pair; clean events are much closer (exploratory MAE ~12 s) — that
+  explains the failure mode, it does **not** create a pass.
+- Results are modelled on new calls; no station has moved for Part 2.
+- Borough averages are protected; ~1.5–2% of calls are still 30+ s slower.
+
 ## What not to claim as the new part
 
 - “Putting stations on a map” (old OR literature)
 - “Our MAE is a few seconds better” as the whole story
-- NYC open data as full proof (it doesn’t name which firehouse responded)
+- Citywide Move-10 (~2–6 s) as the headline
+- NYC / megacity open data as full proof of transfer
+- PDF or conformal intervals as the main result
+- That Test A passed, or that dropping Dockhead/Deptford after the fact makes it a pass
 
 ## Figures
 
+- `data/figures/synopsis_poster/synopsis_poster.png` — **competition board** (filled)
 - `data/figures/final/14_project_significance.png` — promise + gap + results  
-- `data/figures/final/15_what_is_new.png` — interview one-pager  
+- `data/figures/final/15_what_is_new.png` — interview one-pager (includes 60–90 s pitch)  
+- `data/figures/final/11_part2_map.png` / `12` / `13` — Part 2 evidence on the board  
+- `data/figures/final/16_travel_time_reliability.png` — % error + calibrated intervals (method)  
+- `data/figures/final/17_megacity_pdf_check.png` — other cities under travel-time noise (check only)  
+- `data/figures/final/18_relocation_test_a.png` — Test A FAIL (recorded vs predicted)  
+- `data/figures/final/19_target_count_sensitivity.png` — after-fact k=3/5/7 check  
 
-Regenerate: `PYTHONPATH=src .venv/bin/python scripts/build_project_infographic.py`
+Regenerate:
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/build_clear_final_figures.py
+PYTHONPATH=src .venv/bin/python scripts/build_project_infographic.py
+.venv/bin/python scripts/build_synopsis_poster.py
+```

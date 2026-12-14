@@ -16,22 +16,28 @@ a Google Maps viewer.
   unreachable, the station builder falls back to a **synthetic lattice**
   (`source=synthetic_fallback` in `stations_meta.json`) so the run still completes.
 
-## PDF transfer scoring (Ricky street-PDF idea)
+## PDF transfer travel times (Ricky street-PDF idea)
 
-**Use the PDF for evaluation, not for choosing moves.** The placement solver stays on
-Kolesar (point times). After each city, we optionally score the layout with a
-**London trip-spread PDF**: empirical `drive_s / Kolesar` ratios by rush × length bin
-(the transferable part of `scripts/explore_street_pdf_model.py`). That gives a
-distribution of average savings and within-6-minute lift under travel-time noise.
+Megacities now **place and score** with a transferable London trip-spread PDF:
 
-Full London street-edge offsets do **not** transfer (no local GPS / street graph fit).
-`--no-pdf-eval` skips this step.
+1. **Placement scorer (default):** `kolesar_pdf_p80` — crow-Kolesar drive time × the
+   London residual ratio’s **80th percentile** by rush × length bin (25% rush mix).
+   Layouts are chosen to stay fast under realistic travel-time noise, not only the mean.
+2. **Post-run Monte Carlo:** sample full ratio pools to report P(plan faster) and
+   within-6-minute lift bands (`scripts/megacity_pdf_evaluate.py`).
+
+Full London street-edge offsets still do **not** transfer (no local GPS / street graph).
+Point-only Kolesar: `--scorer kolesar`. Skip Monte Carlo: `--no-pdf-eval`.
 
 ```bash
+# Better/reliable megacity runs (reuse existing demand/stations)
+PYTHONPATH=src .venv/bin/python scripts/run_megacity_placement.py --scorer kolesar_pdf_p80
+
 PYTHONPATH=src .venv/bin/python scripts/megacity_pdf_evaluate.py --refit
 ```
 
-Outputs: `data/figures/megacities/<id>/pdf_eval.json`,
+Outputs: `data/figures/megacities/<id>/` plans + `pdf_eval.json`,
+`data/figures/megacities/summary.csv`, `summary_kolesar_baseline.csv` (previous point runs),
 `data/figures/megacities/pdf_eval/summary.csv`.
 
 ## Cities

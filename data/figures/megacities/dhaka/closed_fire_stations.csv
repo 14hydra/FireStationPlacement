@@ -1,11 +1,11 @@
 candidate_id,site_name,layer,lon,lat,is_existing,borough,n_pumps_baseline
-0,Dhaka Station 1,existing_fire_station,90.25537838670068,23.79816367932067,True,,1
 12,Dhaka Station 13,existing_fire_station,90.27396647809148,23.918836257047385,True,,1
-17,Dhaka Station 18,existing_fire_station,90.28283378053172,23.929092726082143,True,,1
+14,Dhaka Station 15,existing_fire_station,90.28260601233784,23.860382621601016,True,,1
+27,Dhaka Station 28,existing_fire_station,90.29194105429872,23.709256487252595,True,,1
 32,Dhaka Station 33,existing_fire_station,90.44960262356209,23.8945852988206,True,,1
+34,Dhaka Station 35,existing_fire_station,90.25707038794484,23.67091322241651,True,,1
 46,Dhaka Station 47,existing_fire_station,90.44883866394714,23.655974870706345,True,,1
 57,Dhaka Station 58,existing_fire_station,90.27170136045476,23.891904645964775,True,,1
 58,Dhaka Station 59,existing_fire_station,90.28320970466363,23.84676689096085,True,,1
+60,Dhaka Station 61,existing_fire_station,90.2610993582871,23.714710740116058,True,,1
 61,Dhaka Station 62,existing_fire_station,90.47579217761556,23.718047336855015,True,,1
-65,Dhaka Station 66,existing_fire_station,90.2766698661722,23.71849384694176,True,,1
-66,Dhaka Station 67,existing_fire_station,90.29696349305424,23.89832708708884,True,,1

@@ -35,7 +35,9 @@ show that moving a few stations can give the slowest boroughs 13-16 s faster hel
 finding a recorded ~2½-minute delay when the local engine looks free but isn't sent.
 
 **Novelty (board):** promise-first 2026 PASS + missing-engine gap (+148 s on ~13% of calls) + street-learned times checked
-on the 2014 closures. Details: `docs/novelty_board.md`.
+on the 2014 closures. Honest limit: pre-registered Test A on real rebuilds **FAILED** (overlapping moves). Details:
+`docs/novelty_board.md`. Competition board: `data/figures/synopsis_poster/synopsis_poster.png`
+(copy: `docs/synopsis_board_copy.md`).
 
 ---
 

@@ -5,7 +5,7 @@ candidate_id,site_name,layer,lon,lat,is_existing,borough,n_pumps_baseline
 74,Demand cell 4,demand_cell,90.3775218297582,23.800078791783523,False,,1
 77,Demand cell 7,demand_cell,90.36242856012657,23.800046993670883,False,,1
 78,Demand cell 8,demand_cell,90.39238702531645,23.84130743670886,False,,1
-93,Demand cell 23,demand_cell,90.40751898734177,23.773866297468356,False,,1
+87,Demand cell 17,demand_cell,90.3473670886076,23.800125316455695,False,,1
 122,Demand cell 50,demand_cell,90.42255696202531,23.747680379746832,False,,1
 123,Demand cell 52,demand_cell,90.4225087633885,23.86765481986368,False,,1
 126,Demand cell 103,demand_cell,90.46556735985534,23.800179023508136,False,,1

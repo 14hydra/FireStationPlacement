@@ -1,12 +1,23 @@
 [
   {
     "role": "closed",
+    "name": "Dhaka Station 15",
+    "lat": 23.860382621601016,
+    "lon": 90.28260601233784,
+    "local_share": 0.0008205689277899343,
+    "local_before_s": 265.1402981773865,
+    "local_after_s": 265.1402981773865,
+    "local_delta_s": 0.0,
+    "why": "Low local demand share"
+  },
+  {
+    "role": "closed",
     "name": "Dhaka Station 33",
     "lat": 23.8945852988206,
     "lon": 90.44960262356209,
     "local_share": 0.006701312910284464,
-    "local_before_s": 247.33138892810987,
-    "local_after_s": 247.33138892810987,
+    "local_before_s": 297.75753343100746,
+    "local_after_s": 297.75753343100746,
     "local_delta_s": 0.0,
     "why": "Low local demand share"
   },
@@ -16,8 +27,8 @@
     "lat": 23.84676689096085,
     "lon": 90.28320970466363,
     "local_share": 0.0029403719912472646,
-    "local_before_s": 238.73904450335596,
-    "local_after_s": 238.73904450335596,
+    "local_before_s": 288.32490789480374,
+    "local_after_s": 288.32490789480374,
     "local_delta_s": 0.0,
     "why": "Low local demand share"
   },
@@ -27,9 +38,9 @@
     "lat": 23.79998937996138,
     "lon": 90.39242791246514,
     "local_share": 0.0962800875273523,
-    "local_before_s": 275.9065171862,
-    "local_after_s": 148.25660707032438,
-    "local_delta_s": -127.64991011587567,
+    "local_before_s": 331.8043473658869,
+    "local_after_s": 179.13585678545167,
+    "local_delta_s": -152.6684905804352,
     "why": "Large local modelled speed-up"
   },
   {
@@ -38,9 +49,9 @@
     "lat": 23.79989319620253,
     "lon": 90.40754034810126,
     "local_share": 0.09347647702407003,
-    "local_before_s": 280.35288589695085,
-    "local_after_s": 182.79972177427248,
-    "local_delta_s": -97.55316412267835,
+    "local_before_s": 336.0809695766181,
+    "local_after_s": 219.50002539288874,
+    "local_delta_s": -116.58094418372932,
     "why": "Large local modelled speed-up"
   },
   {
@@ -49,9 +60,9 @@
     "lat": 23.81488317200298,
     "lon": 90.40758533134772,
     "local_share": 0.0938183807439825,
-    "local_before_s": 296.28150505623876,
-    "local_after_s": 192.60677453377653,
-    "local_delta_s": -103.67473052246223,
+    "local_before_s": 354.0402156753146,
+    "local_after_s": 229.86707605588856,
+    "local_delta_s": -124.17313961942604,
     "why": "Large local modelled speed-up"
   },
   {
@@ -60,9 +71,9 @@
     "lat": 23.800078791783523,
     "lon": 90.3775218297582,
     "local_share": 0.09463894967177243,
-    "local_before_s": 259.5055834540768,
-    "local_after_s": 168.02571466027055,
-    "local_delta_s": -91.47986879380633,
+    "local_before_s": 313.4845365589754,
+    "local_after_s": 203.49281874877403,
+    "local_delta_s": -109.99171781020138,
     "why": "Large local modelled speed-up"
   },
   {
@@ -71,9 +82,9 @@
     "lat": 23.800046993670883,
     "lon": 90.36242856012656,
     "local_share": 0.09026258205689278,
-    "local_before_s": 280.1822205868031,
-    "local_after_s": 216.53081384494445,
-    "local_delta_s": -63.65140674185866,
+    "local_before_s": 336.50216884183044,
+    "local_after_s": 228.00581123504804,
+    "local_delta_s": -108.4963576067824,
     "why": "Large local modelled speed-up"
   },
   {
@@ -82,20 +93,20 @@
     "lat": 23.84130743670886,
     "lon": 90.39238702531644,
     "local_share": 0.08075765864332604,
-    "local_before_s": 277.20556722503943,
-    "local_after_s": 230.28367037285102,
-    "local_delta_s": -46.92189685218844,
+    "local_before_s": 332.40407585044545,
+    "local_after_s": 275.79924877828086,
+    "local_delta_s": -56.60482707216462,
     "why": "Large local modelled speed-up"
   },
   {
     "role": "opened",
-    "name": "Demand cell 23",
-    "lat": 23.773866297468356,
-    "lon": 90.40751898734176,
-    "local_share": 0.07617614879649891,
-    "local_before_s": 270.90636307523823,
-    "local_after_s": 237.1423913388155,
-    "local_delta_s": -33.763971736422825,
+    "name": "Demand cell 17",
+    "lat": 23.800125316455695,
+    "lon": 90.3473670886076,
+    "local_share": 0.08287746170678337,
+    "local_before_s": 337.049436055383,
+    "local_after_s": 265.0944279031596,
+    "local_delta_s": -71.9550081522234,
     "why": "Large local modelled speed-up"
   },
   {
@@ -104,9 +115,9 @@
     "lat": 23.747680379746832,
     "lon": 90.42255696202533,
     "local_share": 0.05867067833698031,
-    "local_before_s": 295.17792655563505,
-    "local_after_s": 243.73505806707476,
-    "local_delta_s": -51.4428684885603,
+    "local_before_s": 354.09588785271546,
+    "local_after_s": 295.53344348072574,
+    "local_delta_s": -58.56244437198973,
     "why": "Large local modelled speed-up"
   },
   {
@@ -115,9 +126,9 @@
     "lat": 23.86765481986368,
     "lon": 90.4225087633885,
     "local_share": 0.05798687089715536,
-    "local_before_s": 327.2965747034553,
-    "local_after_s": 260.337780976364,
-    "local_delta_s": -66.95879372709125,
+    "local_before_s": 391.84790896444855,
+    "local_after_s": 310.4701648228566,
+    "local_delta_s": -81.37774414159198,
     "why": "Large local modelled speed-up"
   },
   {
@@ -126,9 +137,9 @@
     "lat": 23.800179023508136,
     "lon": 90.46556735985534,
     "local_share": 0.05402078774617068,
-    "local_before_s": 298.1905808951771,
-    "local_after_s": 246.848158165041,
-    "local_delta_s": -51.342422730136036,
+    "local_before_s": 358.30055967709103,
+    "local_after_s": 296.6020355986358,
+    "local_delta_s": -61.69852407845527,
     "why": "Large local modelled speed-up"
   }
 ]

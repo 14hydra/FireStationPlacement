@@ -1,12 +1,23 @@
 [
   {
     "role": "closed",
+    "name": "Beijing Station 14",
+    "lat": 39.84141689521672,
+    "lon": 116.38703137745335,
+    "local_share": 0.04496124031007752,
+    "local_before_s": 318.88316506469437,
+    "local_after_s": 317.3940113773351,
+    "local_delta_s": -1.4891536873592148,
+    "why": "Nearby demand still within ~6 min (modelled)"
+  },
+  {
+    "role": "closed",
     "name": "Beijing Station 49",
     "lat": 40.02053791053907,
     "lon": 116.3954588561934,
     "local_share": 0.0038422649140546004,
-    "local_before_s": 248.22680385226258,
-    "local_after_s": 248.22680385226258,
+    "local_before_s": 298.1520573164613,
+    "local_after_s": 298.1520573164613,
     "local_delta_s": 0.0,
     "why": "Low local demand share"
   },
@@ -16,19 +27,8 @@
     "lat": 40.015923959811445,
     "lon": 116.41572601024586,
     "local_share": 0.007212672733400742,
-    "local_before_s": 235.2607321887353,
-    "local_after_s": 235.2607321887353,
-    "local_delta_s": 0.0,
-    "why": "Low local demand share"
-  },
-  {
-    "role": "closed",
-    "name": "Beijing Station 63",
-    "lat": 39.98593363923401,
-    "lon": 116.27093178685476,
-    "local_share": 0.002224469160768453,
-    "local_before_s": 323.57093447918754,
-    "local_after_s": 323.57093447918754,
+    "local_before_s": 285.3592196982182,
+    "local_after_s": 285.3592196982182,
     "local_delta_s": 0.0,
     "why": "Low local demand share"
   },
@@ -38,9 +38,9 @@
     "lat": 39.90326601171358,
     "lon": 116.35941243151332,
     "local_share": 0.05601617795753286,
-    "local_before_s": 436.56961366405574,
-    "local_after_s": 283.4394992113497,
-    "local_delta_s": -153.13011445270607,
+    "local_before_s": 525.515623079603,
+    "local_after_s": 338.1151510135207,
+    "local_delta_s": -187.4004720660822,
     "why": "Large local modelled speed-up"
   },
   {
@@ -49,9 +49,9 @@
     "lat": 39.902894953511826,
     "lon": 116.47826733505096,
     "local_share": 0.05048870913380519,
-    "local_before_s": 341.84896107617476,
-    "local_after_s": 264.5828227269418,
-    "local_delta_s": -77.26613834923299,
+    "local_before_s": 411.12109426057134,
+    "local_after_s": 317.41069025917164,
+    "local_delta_s": -93.71040400139955,
     "why": "Large local modelled speed-up"
   },
   {
@@ -60,9 +60,9 @@
     "lat": 39.903178186489534,
     "lon": 116.30312789823289,
     "local_share": 0.04610717896865521,
-    "local_before_s": 345.37185027534343,
-    "local_after_s": 270.3788396689961,
-    "local_delta_s": -74.99301060634735,
+    "local_before_s": 414.37500206527966,
+    "local_after_s": 323.4393885030416,
+    "local_delta_s": -90.93561356223805,
     "why": "Large local modelled speed-up"
   },
   {
@@ -71,9 +71,9 @@
     "lat": 39.90327738174551,
     "lon": 116.51611558960695,
     "local_share": 0.04664644421975059,
-    "local_before_s": 379.21188444260184,
-    "local_after_s": 278.3009733182746,
-    "local_delta_s": -100.91091112432731,
+    "local_before_s": 456.7004815412316,
+    "local_after_s": 333.3396780435875,
+    "local_delta_s": -123.36080349764413,
     "why": "Large local modelled speed-up"
   },
   {
@@ -82,9 +82,9 @@
     "lat": 39.9314376276031,
     "lon": 116.39053389138424,
     "local_share": 0.04927536231884058,
-    "local_before_s": 349.45225794271647,
-    "local_after_s": 266.3579282814273,
-    "local_delta_s": -83.09432966128921,
+    "local_before_s": 419.22939842543445,
+    "local_after_s": 318.0051381553695,
+    "local_delta_s": -101.22426027006502,
     "why": "Large local modelled speed-up"
   },
   {
@@ -93,9 +93,9 @@
     "lat": 39.8746088607595,
     "lon": 116.3591329113924,
     "local_share": 0.04732052578361982,
-    "local_before_s": 374.14820466346197,
-    "local_after_s": 272.93100618587704,
-    "local_delta_s": -101.21719847758492,
+    "local_before_s": 450.1474046153094,
+    "local_after_s": 326.549591772712,
+    "local_delta_s": -123.59781284259749,
     "why": "Large local modelled speed-up"
   },
   {
@@ -104,9 +104,9 @@
     "lat": 39.90350822784811,
     "lon": 116.25372784810128,
     "local_share": 0.02177283451297607,
-    "local_before_s": 524.5205806611139,
-    "local_after_s": 299.9008021902641,
-    "local_delta_s": -224.61977847084987,
+    "local_before_s": 634.2406707639194,
+    "local_after_s": 358.05935374379675,
+    "local_delta_s": -276.18131702012266,
     "why": "Large local modelled speed-up"
   },
   {
@@ -115,9 +115,9 @@
     "lat": 39.8615204413274,
     "lon": 116.3030490933972,
     "local_share": 0.03855746545331985,
-    "local_before_s": 401.55125739157006,
-    "local_after_s": 282.4588642006748,
-    "local_delta_s": -119.0923931908952,
+    "local_before_s": 482.5488473451678,
+    "local_after_s": 336.84637089021976,
+    "local_delta_s": -145.70247645494803,
     "why": "Large local modelled speed-up"
   },
   {
@@ -126,9 +126,9 @@
     "lat": 39.82246585609594,
     "lon": 116.32255662891409,
     "local_share": 0.028513650151668353,
-    "local_before_s": 450.4147714837484,
-    "local_after_s": 295.17960063571513,
-    "local_delta_s": -155.23517084803325,
+    "local_before_s": 542.6310169807673,
+    "local_after_s": 352.1949081105698,
+    "local_delta_s": -190.43610887019747,
     "why": "Large local modelled speed-up"
   },
   {
@@ -137,9 +137,9 @@
     "lat": 39.957828091528725,
     "lon": 116.49702385589096,
     "local_share": 0.03801820020222447,
-    "local_before_s": 356.25643156524444,
-    "local_after_s": 280.20320764580845,
-    "local_delta_s": -76.053223919436,
+    "local_before_s": 426.88647172985344,
+    "local_after_s": 334.22900562148675,
+    "local_delta_s": -92.65746610836662,
     "why": "Large local modelled speed-up"
   }
 ]

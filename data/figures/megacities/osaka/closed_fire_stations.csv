@@ -1,11 +1,11 @@
 candidate_id,site_name,layer,lon,lat,is_existing,borough,n_pumps_baseline
 5,Osaka Station 6,existing_fire_station,135.3848153523846,34.65991527923715,True,,1
 22,Osaka Station 23,existing_fire_station,135.54020947089484,34.70351169163943,True,,1
+38,Osaka Station 39,existing_fire_station,135.52287275914307,34.71751859846034,True,,1
 41,Osaka Station 42,existing_fire_station,135.47735964231543,34.62314899508681,True,,1
 45,Osaka Station 46,existing_fire_station,135.49784122970368,34.66133768258335,True,,1
-47,Osaka Station 48,existing_fire_station,135.52391014184133,34.71909972561478,True,,1
 50,Osaka Station 51,existing_fire_station,135.52416110361565,34.67354490302185,True,,1
 56,Osaka Station 57,existing_fire_station,135.36049661351785,34.63018275815419,True,,1
-61,Osaka Station 62,existing_fire_station,135.52004589979018,34.639544952834186,True,,1
 64,Osaka Station 65,existing_fire_station,135.4794905720467,34.674978821152585,True,,1
+66,Osaka Station 67,existing_fire_station,135.56814973917452,34.61032008388208,True,,1
 69,Osaka Station 70,existing_fire_station,135.57556851417243,34.60645323890674,True,,1

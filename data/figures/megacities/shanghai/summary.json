@@ -7,7 +7,7 @@
   "alpha": 1.0,
   "solver_kind": "genetic",
   "response_model": "nearest engine free",
-  "scorer": "kolesar",
+  "scorer": "kolesar_pdf_p80",
   "demand_years": [],
   "eval_years": [],
   "use_busy": false,
@@ -25,26 +25,26 @@
   "plan": {
     "label": "plan_replace",
     "n_posts": 88,
-    "expected_response_s": 305.6,
-    "median_response_s": 306.8,
-    "p90_response_s": 404.2,
-    "cvar90_response_s": 433.1,
-    "worst_cell_response_s": 512.4,
-    "coverage_share_within_threshold": 1.0,
-    "area_mean_response_s": 320.6,
-    "areas_over_threshold_share": 0.0,
+    "expected_response_s": 366.8,
+    "median_response_s": 364.8,
+    "p90_response_s": 486.3,
+    "cvar90_response_s": 526.5,
+    "worst_cell_response_s": 702.8,
+    "coverage_share_within_threshold": 0.9942,
+    "area_mean_response_s": 385.8,
+    "areas_over_threshold_share": 0.0169,
     "threshold_s": 600.0,
     "demand_cells": 354,
     "areas_with_demand": 354,
-    "objective_value": 305.63110633787994,
+    "objective_value": 366.7977554630494,
     "lfb_first_engine": {
-      "mean_s": 305.63110633787994,
-      "p90_s": 404.8229132276899,
-      "share_within_6min": 0.7158016461465206,
-      "share_within_10min": 1.0,
-      "meets_avg_6": true,
+      "mean_s": 366.7977554630494,
+      "p90_s": 487.29085817278474,
+      "share_within_6min": 0.43330385688048434,
+      "share_within_10min": 0.9942180804026937,
+      "meets_avg_6": false,
       "meets_90pct_10": true,
-      "passes": true
+      "passes": false
     },
     "total_pumps": 88
   },
@@ -52,57 +52,57 @@
     "current_fire_stations": {
       "label": "current_fire_stations",
       "n_posts": 88,
-      "expected_response_s": 356.2,
-      "median_response_s": 356.1,
-      "p90_response_s": 495.3,
-      "cvar90_response_s": 538.8,
-      "worst_cell_response_s": 605.1,
-      "coverage_share_within_threshold": 0.9935,
-      "area_mean_response_s": 358.5,
-      "areas_over_threshold_share": 0.0056,
+      "expected_response_s": 428.2,
+      "median_response_s": 426.1,
+      "p90_response_s": 598.1,
+      "cvar90_response_s": 651.9,
+      "worst_cell_response_s": 733.9,
+      "coverage_share_within_threshold": 0.904,
+      "area_mean_response_s": 430.8,
+      "areas_over_threshold_share": 0.0932,
       "threshold_s": 600.0,
       "demand_cells": 354,
       "areas_with_demand": 354,
       "lfb_first_engine": {
-        "mean_s": 356.2419962703406,
-        "p90_s": 496.26027885641685,
-        "share_within_6min": 0.5069723148085165,
-        "share_within_10min": 0.9935378545677165,
-        "meets_avg_6": true,
+        "mean_s": 428.2170412736292,
+        "p90_s": 599.3052656603958,
+        "share_within_6min": 0.3560982246105707,
+        "share_within_10min": 0.9040201346847153,
+        "meets_avg_6": false,
         "meets_90pct_10": true,
-        "passes": true
+        "passes": false
       },
       "total_pumps": 88
     },
     "random_replace": {
       "label": "random_replace",
       "n_posts": 88,
-      "expected_response_s": 331.7,
-      "median_response_s": 317.6,
-      "p90_response_s": 451.2,
-      "cvar90_response_s": 496.2,
-      "worst_cell_response_s": 569.2,
-      "coverage_share_within_threshold": 1.0,
-      "area_mean_response_s": 336.6,
-      "areas_over_threshold_share": 0.0,
+      "expected_response_s": 398.1,
+      "median_response_s": 378.3,
+      "p90_response_s": 543.7,
+      "cvar90_response_s": 599.2,
+      "worst_cell_response_s": 689.5,
+      "coverage_share_within_threshold": 0.9516,
+      "area_mean_response_s": 403.8,
+      "areas_over_threshold_share": 0.0424,
       "threshold_s": 600.0,
       "demand_cells": 354,
       "areas_with_demand": 354,
       "lfb_first_engine": {
-        "mean_s": 331.7439806741105,
-        "p90_s": 452.27149697699235,
-        "share_within_6min": 0.5909121828447045,
-        "share_within_10min": 1.0,
-        "meets_avg_6": true,
+        "mean_s": 398.0931157373117,
+        "p90_s": 544.9263023503573,
+        "share_within_6min": 0.3879327936875043,
+        "share_within_10min": 0.9516359431331202,
+        "meets_avg_6": false,
         "meets_90pct_10": true,
-        "passes": true
+        "passes": false
       }
     }
   },
   "eval": null,
-  "delta_vs_current_s": -50.6,
+  "delta_vs_current_s": -61.4,
   "travel": {
-    "scorer": "kolesar",
+    "scorer": "kolesar_pdf_p80",
     "surrogate_speed_kph": 28.0,
     "kolesar": {
       "a": 15.846,
@@ -110,6 +110,12 @@
       "c": 145.697,
       "e": 71.783,
       "breakpoint_km": 1.913
+    },
+    "pdf_transfer": {
+      "path": "/Users/sarpakalin/git/EMVRouteOptimization/data/processed/models/street_pdf_transfer.joblib",
+      "statistic": "p80",
+      "rush_mix": 0.25,
+      "mean_scale": 0.9273104917256284
     },
     "kolesar_fit": {
       "source": "london_default",
@@ -133,84 +139,84 @@
   "busy_vs_ignoring_busy": null,
   "pump_moves": [
     {
-      "from": 14,
-      "to": 90,
+      "from": 4,
+      "to": 109,
       "pumps": 1,
-      "km": 17.46,
-      "from_name": "Shanghai Station 15",
-      "to_name": "Demand cell 2"
+      "km": 12.44,
+      "from_name": "Shanghai Station 5",
+      "to_name": "Demand cell 21"
     },
     {
-      "from": 23,
+      "from": 11,
+      "to": 101,
+      "pumps": 1,
+      "km": 21.58,
+      "from_name": "Shanghai Station 12",
+      "to_name": "Demand cell 13"
+    },
+    {
+      "from": 30,
       "to": 126,
       "pumps": 1,
-      "km": 9.6,
-      "from_name": "Shanghai Station 24",
+      "km": 8.36,
+      "from_name": "Shanghai Station 31",
       "to_name": "Demand cell 38"
     },
     {
       "from": 32,
-      "to": 109,
-      "pumps": 1,
-      "km": 18.18,
-      "from_name": "Shanghai Station 33",
-      "to_name": "Demand cell 21"
-    },
-    {
-      "from": 33,
-      "to": 120,
-      "pumps": 1,
-      "km": 16.19,
-      "from_name": "Shanghai Station 34",
-      "to_name": "Demand cell 32"
-    },
-    {
-      "from": 39,
       "to": 107,
       "pumps": 1,
-      "km": 17.72,
-      "from_name": "Shanghai Station 40",
+      "km": 14.06,
+      "from_name": "Shanghai Station 33",
       "to_name": "Demand cell 19"
     },
     {
-      "from": 47,
-      "to": 162,
-      "pumps": 1,
-      "km": 8.19,
-      "from_name": "Shanghai Station 48",
-      "to_name": "Demand cell 118"
-    },
-    {
-      "from": 52,
-      "to": 105,
-      "pumps": 1,
-      "km": 14.42,
-      "from_name": "Shanghai Station 53",
-      "to_name": "Demand cell 17"
-    },
-    {
-      "from": 60,
-      "to": 156,
-      "pumps": 1,
-      "km": 17.47,
-      "from_name": "Shanghai Station 61",
-      "to_name": "Demand cell 45"
-    },
-    {
-      "from": 63,
+      "from": 39,
       "to": 114,
       "pumps": 1,
-      "km": 10.92,
-      "from_name": "Shanghai Station 64",
+      "km": 14.44,
+      "from_name": "Shanghai Station 40",
       "to_name": "Demand cell 26"
     },
     {
-      "from": 66,
-      "to": 101,
+      "from": 45,
+      "to": 90,
       "pumps": 1,
-      "km": 26.36,
+      "km": 13.11,
+      "from_name": "Shanghai Station 46",
+      "to_name": "Demand cell 2"
+    },
+    {
+      "from": 48,
+      "to": 105,
+      "pumps": 1,
+      "km": 16.22,
+      "from_name": "Shanghai Station 49",
+      "to_name": "Demand cell 17"
+    },
+    {
+      "from": 49,
+      "to": 163,
+      "pumps": 1,
+      "km": 10.51,
+      "from_name": "Shanghai Station 50",
+      "to_name": "Demand cell 124"
+    },
+    {
+      "from": 66,
+      "to": 117,
+      "pumps": 1,
+      "km": 12.02,
       "from_name": "Shanghai Station 67",
-      "to_name": "Demand cell 13"
+      "to_name": "Demand cell 29"
+    },
+    {
+      "from": 73,
+      "to": 156,
+      "pumps": 1,
+      "km": 14.07,
+      "from_name": "Shanghai Station 74",
+      "to_name": "Demand cell 45"
     }
   ],
   "street_refinement": null,
@@ -218,8 +224,8 @@
     "keep_slowest": true,
     "keep_average": true,
     "keep_boroughs": null,
-    "today_mean_s": 356.24,
-    "today_slowest10_s": 538.84
+    "today_mean_s": 428.22,
+    "today_slowest10_s": 651.94
   },
   "expand_pumps": "move",
   "replace_r": 10,
@@ -227,10 +233,10 @@
   "solver": {
     "solver": "genetic algorithm",
     "optimal": null,
-    "objective_value": 305.6311,
-    "generations": 158,
-    "evaluations": 12720,
-    "solve_s": 1.62,
+    "objective_value": 366.7978,
+    "generations": 150,
+    "evaluations": 12080,
+    "solve_s": 1.76,
     "params": {
       "population": 80,
       "max_generations": 400,
@@ -245,27 +251,28 @@
       "feasible": true
     },
     "history_every_10": [
-      326.393,
-      311.274,
-      306.29,
-      305.881,
-      305.881,
-      305.881,
-      305.881,
-      305.881,
-      305.631,
-      305.631,
-      305.631,
-      305.631,
-      305.631,
-      305.631,
-      305.631,
-      305.631
+      391.727,
+      372.272,
+      367.387,
+      367.189,
+      367.057,
+      367.057,
+      367.057,
+      366.798,
+      366.798,
+      366.798,
+      366.798,
+      366.798,
+      366.798,
+      366.798,
+      366.798,
+      366.798
     ]
   },
-  "honesty": "Response = predicted drive + station turnout (LFB attendance is mobilise->arrive; travel-only scoring was wrong). Judged on LFB first-engine KPIs: mean <= 6 min, > 90% within 10 min. Drive comes from the chosen scorer (kolesar). Turnout: default (existing stations), 60 s for new sites. Discrete candidates (existing houses + demand centroids); house sites are OpenStreetMap station buildings. No land, zoning or staffing constraints. Station size (n_pumps) defaults from LFB two-pump inference (~40 stations with a second appliance). resize mode reallocates a fixed pump budget under a capacity-scaled busy model; other modes keep baseline pumps unless overridden. Busy blend applies when use_busy=True or mode=resize (location optimisation still uses nearest engine).",
+  "honesty": "Response = predicted drive + station turnout (LFB attendance is mobilise->arrive; travel-only scoring was wrong). Judged on LFB first-engine KPIs: mean <= 6 min, > 90% within 10 min. Drive comes from the chosen scorer (kolesar_pdf_p80). Turnout: default (existing stations), 60 s for new sites. Discrete candidates (existing houses + demand centroids); house sites are OpenStreetMap station buildings. No land, zoning or staffing constraints. Station size (n_pumps) defaults from LFB two-pump inference (~40 stations with a second appliance). resize mode reallocates a fixed pump budget under a capacity-scaled busy model; other modes keep baseline pumps unless overridden. Busy blend applies when use_busy=True or mode=resize (location optimisation still uses nearest engine).",
   "city_name": "Shanghai",
   "n_stations": 88,
-  "elapsed_s": 3.4,
-  "demand": "population_proxy"
+  "elapsed_s": 4.2,
+  "demand": "population_proxy",
+  "travel_note": "kolesar_pdf_p80 multiplies crow-Kolesar drive times by London trip-spread 80th-percentile ratios (rush-aware blend) so placement prefers layouts that stay fast under realistic travel-time noise."
 }

@@ -1,25 +1,25 @@
 [
   {
     "role": "closed",
+    "name": "Delhi Station 42",
+    "lat": 28.62176552074388,
+    "lon": 76.96611941810833,
+    "local_share": 0.00034573364679850644,
+    "local_before_s": 320.1100725332455,
+    "local_after_s": 320.1100725332455,
+    "local_delta_s": 0.0,
+    "why": "Low local demand share"
+  },
+  {
+    "role": "closed",
     "name": "Delhi Station 51",
     "lat": 28.53096337779293,
     "lon": 77.2105413198947,
     "local_share": 0.029940533812750657,
-    "local_before_s": 258.7699412008655,
-    "local_after_s": 258.7699412008655,
+    "local_before_s": 310.54837209113157,
+    "local_after_s": 310.54837209113157,
     "local_delta_s": 0.0,
     "why": "Nearby demand still within ~6 min (modelled)"
-  },
-  {
-    "role": "closed",
-    "name": "Delhi Station 102",
-    "lat": 28.790244246712955,
-    "lon": 77.09101457745332,
-    "local_share": 0.0007606140229567142,
-    "local_before_s": 387.88589380371064,
-    "local_after_s": 387.88589380371064,
-    "local_delta_s": 0.0,
-    "why": "Low local demand share"
   },
   {
     "role": "opened",
@@ -27,20 +27,9 @@
     "lat": 28.60272151898734,
     "lon": 77.15774683544304,
     "local_share": 0.030286267459549165,
-    "local_before_s": 363.5204732630817,
-    "local_after_s": 267.64065495231307,
-    "local_delta_s": -95.87981831076868,
-    "why": "Large local modelled speed-up"
-  },
-  {
-    "role": "opened",
-    "name": "Demand cell 12",
-    "lat": 28.60300632911392,
-    "lon": 77.12744303797469,
-    "local_share": 0.03263725625777901,
-    "local_before_s": 308.63635818375366,
-    "local_after_s": 246.29831786445604,
-    "local_delta_s": -62.33804031929764,
+    "local_before_s": 436.3803785828187,
+    "local_after_s": 319.61117602488224,
+    "local_delta_s": -116.76920255793644,
     "why": "Large local modelled speed-up"
   },
   {
@@ -49,9 +38,9 @@
     "lat": 28.68434380224504,
     "lon": 77.26299761165512,
     "local_share": 0.025930023509887982,
-    "local_before_s": 402.4994590364545,
-    "local_after_s": 287.1834062106155,
-    "local_delta_s": -115.31605282583897,
+    "local_before_s": 483.38828719110955,
+    "local_after_s": 342.250924402736,
+    "local_delta_s": -141.1373627883736,
     "why": "Large local modelled speed-up"
   },
   {
@@ -60,9 +49,9 @@
     "lat": 28.656265822784807,
     "lon": 77.03003797468354,
     "local_share": 0.012446411284746231,
-    "local_before_s": 447.130853214867,
-    "local_after_s": 290.99637705448987,
-    "local_delta_s": -156.13447616037715,
+    "local_before_s": 538.5714348912666,
+    "local_after_s": 347.17658167398633,
+    "local_delta_s": -191.39485321728026,
     "why": "Large local modelled speed-up"
   },
   {
@@ -71,9 +60,9 @@
     "lat": 28.631107594936708,
     "lon": 77.07492405063292,
     "local_share": 0.02032913843175218,
-    "local_before_s": 379.4552438932102,
-    "local_after_s": 289.0947385749821,
-    "local_delta_s": -90.36050531822806,
+    "local_before_s": 454.88405123605804,
+    "local_after_s": 344.6132375097306,
+    "local_delta_s": -110.27081372632735,
     "why": "Large local modelled speed-up"
   },
   {
@@ -82,9 +71,9 @@
     "lat": 28.68416365280289,
     "lon": 77.07481012658228,
     "local_share": 0.020121698243673075,
-    "local_before_s": 362.23605396233876,
-    "local_after_s": 278.06911915977975,
-    "local_delta_s": -84.16693480255904,
+    "local_before_s": 433.8376072799667,
+    "local_after_s": 331.26684463233534,
+    "local_delta_s": -102.57076264763131,
     "why": "Large local modelled speed-up"
   },
   {
@@ -93,9 +82,9 @@
     "lat": 28.73754746835443,
     "lon": 77.10843670886076,
     "local_share": 0.018531323468399946,
-    "local_before_s": 407.07497783612223,
-    "local_after_s": 296.84889516254344,
-    "local_delta_s": -110.2260826735788,
+    "local_before_s": 489.0437925257491,
+    "local_after_s": 354.73348187866475,
+    "local_delta_s": -134.31031064708438,
     "why": "Large local modelled speed-up"
   },
   {
@@ -104,9 +93,20 @@
     "lat": 28.63099367088607,
     "lon": 77.21792151898734,
     "local_share": 0.027243811367722307,
-    "local_before_s": 368.24617741818304,
-    "local_after_s": 283.9879790226095,
-    "local_delta_s": -84.25819839557354,
+    "local_before_s": 441.0422131641885,
+    "local_after_s": 338.022247215672,
+    "local_delta_s": -103.01996594851653,
+    "why": "Large local modelled speed-up"
+  },
+  {
+    "role": "opened",
+    "name": "Demand cell 257",
+    "lat": 28.50588607594937,
+    "lon": 77.26253417721519,
+    "local_share": 0.02102060572534919,
+    "local_before_s": 410.8024704458778,
+    "local_after_s": 336.7626326333538,
+    "local_delta_s": -74.03983781252404,
     "why": "Large local modelled speed-up"
   },
   {
@@ -115,9 +115,9 @@
     "lat": 28.50599410737669,
     "lon": 77.30776909646441,
     "local_share": 0.018393030009680542,
-    "local_before_s": 425.0978568276783,
-    "local_after_s": 250.653453651722,
-    "local_delta_s": -174.44440317595627,
+    "local_before_s": 511.3228113385155,
+    "local_after_s": 298.4884434593789,
+    "local_delta_s": -212.83436787913655,
     "why": "Large local modelled speed-up"
   },
   {
@@ -126,9 +126,9 @@
     "lat": 28.5214082278481,
     "lon": 77.29286075949368,
     "local_share": 0.02261098050062232,
-    "local_before_s": 361.07628011015873,
-    "local_after_s": 252.60432604889942,
-    "local_delta_s": -108.47195406125937,
+    "local_before_s": 433.77792331820723,
+    "local_after_s": 301.978239563963,
+    "local_delta_s": -131.79968375424426,
     "why": "Large local modelled speed-up"
   }
 ]
