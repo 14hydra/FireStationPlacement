@@ -704,8 +704,8 @@ Reading:
 events 1–3, 5 and 6 (without Dockhead). That set still fails (Deptford’s +86 s error remains; MAE 26.6 s; overall
 predicted 75.7 s outside recorded 51.6 [35.9, 67.1]). An *exploratory* isolation that also drops Deptford (events 1–3, 5
 only) would meet all three marks (direction OK; overall predicted 76.2 s inside recorded 86.8 [71.3, 102.6]; MAE
-11.7 s). That is an explanation of *where* the method breaks (overlapping concurrent rebuilds), not a pass — events
-cannot be dropped after seeing results. Figure: `secondary/recorded_vs_predicted.png`.
+11.7 s). This shows *where* the errors are, not why, and it is not a pass: events cannot be dropped after seeing results.
+The main cause is wrong engine locations in the log (3.5), not overlapping rebuilds, which the test modelled. Figure: `secondary/recorded_vs_predicted.png`.
 
 **Reproducibility note (2026-12-09):** re-running `relocation_test.py --check-2014` with current code drifts LightGBM
 busy to ~68.8 s (vs the Test A gate’s 67.5 s). The historical gate snapshot that allowed the one-shot run is kept in

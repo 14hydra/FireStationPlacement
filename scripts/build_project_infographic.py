@@ -79,7 +79,7 @@ def build_significance() -> None:
 
     _panel(ax, 0.35, 9.35, 16.3, 1.35, ec=BLUE, fc="#f7faff", lw=1.6, rs=0.06)
     _bar(ax, 0.35, 9.35, 0.18, 1.35, BLUE)
-    ax.text(0.75, 10.35, "EMV Route Optimization", fontsize=28, fontweight="bold", color=INK, va="center")
+    ax.text(0.75, 10.35, "Faster Help for London's Slowest Boroughs", fontsize=28, fontweight="bold", color=INK, va="center")
     ax.text(
         0.75,
         9.72,
@@ -194,7 +194,7 @@ def build_significance() -> None:
         1.15,
         "What’s new is not “placing fire stations.” It’s learning from real streets, checking on a real closure,\n"
         "writing a pass/fail promise before the 2026 data, and showing a recorded delay when the local engine\n"
-        "looks free but isn’t sent. Targeted Move-10 helps the slowest boroughs by 13–16 s with no borough worse.\n"
+        "looks free but isn’t sent. Targeted Move-10 helps the slowest boroughs by 13–16 s, no borough ≥1 s worse.\n"
         "Gains are still modelled — no station has moved yet.",
         fontsize=11.5,
         color="#f8fafc",
@@ -224,10 +224,10 @@ def build_what_is_new() -> None:
         (
             ORANGE,
             "60–90 s pitch (say this)",
-            "Question: can a few moves speed London’s five slowest boroughs with none worse?\n"
+            "Question: can a few moves speed London’s five slowest boroughs with none slower?\n"
             "Before 2026 we fixed targets and pass marks. Jan–Jul 2026 PASSed under three models:\n"
-            "−13.7 / −16.1 / −13.0 s; worst +0.4 s. Gap: ~13% of calls +148 s. Limit: modelled\n"
-            "times; Test A on real rebuilds FAILED (overlap miss) — Part 2 not physically validated.",
+            "−13.7 / −16.1 / −13.0 s; worst +0.4 s. Gap: ~13% of calls +148 s. Limit: gains are\n"
+            "modelled. Two tests on real engine moves FAILED: A (wrong log locations), C (~20% too small).",
         ),
         (
             BLUE,

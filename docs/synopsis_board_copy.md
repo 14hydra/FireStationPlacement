@@ -46,6 +46,8 @@ On **13.2%** of 2024 calls the local station looks free and closer, but another 
 | `11_part2_map.png` | Main layout on 2026 calls (LightGBM): where first-engine times get faster or slower after 10 Rule B moves. |
 | `12_part2_three_models.png` | Target-borough gain under three travel models — 2025 background vs fixed 2026 test (PASS). |
 | `13_part2_no_borough_worse.png` | Every London borough's 2026 change: targeted Move 10 protects all; citywide/planner do not under Kolesar. |
+| `20_engine_positions.png` | The log had engines at the wrong station during 2013–16 rebuilds. We found this from trip times; local news supports it. |
+| `21_relocation_diagnosis.png` | True locations cut Test A's error from 31.7 to 10.2 s per move. Test C (hidden move): predicted +71 s, recorded +89 s. |
 | `01_travel_time_accuracy.png` | Method: street-learned travel time — placement MAE 45.5 s vs classic formula 53.8 s (not the headline claim). |
 | `09_closure_2014.png` | Reality check: 2014 station closures — learned dispatch corr 0.59 vs nearest 0.42. |
 | `14_project_significance.png` | What is new: promise-first PASS + recorded missing-engine gap + streets checked on a real closure. |
@@ -53,8 +55,10 @@ On **13.2%** of 2024 calls the local station looks free and closer, but another 
 ## Small type / caveats (footer)
 
 - Results are **modelled** on new calls — no station has actually moved.
-- **Test A (real 2013–16 rebuilds) FAILED** the fixed marks — Part 2 is not yet validated by physical moves; the miss
-  clusters in overlapping concurrent rebuilds (Dockhead–Deptford).
+- **Test A (6 real engine moves, 2013–16) FAILED** all 3 fixed marks. Its two big misses (Dockhead, Deptford) trace mainly
+  to wrong engine locations in the log, found after the result (`docs/results.md` §3.5). It stays a fail.
+- **Test C (Old Kent Road's unlogged move) FAILED**, 2 of 3 marks: right direction, size about 20% too small (predicted
+  +71 s, recorded +89 s [77, 102]; §3.6). Part 2 is not yet validated by physical moves.
 - Protection is for **borough averages**; about 1.5–2% of calls are still 30+ s slower.
 - Rule B layout was chosen after seeing 2025; **2026 is the confirmatory test** fixed in advance.
 - Travel MAE ~21% of a typical drive; ML vs formulas changes siting by &lt;1 s (Part 1).
@@ -63,7 +67,7 @@ On **13.2%** of 2024 calls the local station looks free and closer, but another 
 
 ## 60–90 s interview pitch
 
-We asked whether moving a few fire stations can speed up London's five slowest boroughs without making any borough worse. Before looking at 2026, we wrote the targets and pass marks. On January–July 2026 the layout passed under three travel models: 13 to 16 seconds faster in those boroughs, no borough one second or more worse. We also found that on about 13% of calls the local engine looks free but isn't sent — those calls are about two and a half minutes slower, so relocation alone has a ceiling. We pre-registered a second test on real station rebuilds; that test failed, mostly where two rebuilds overlapped, so Part 2 stays a modelled result until physical moves are checked cleanly.
+We asked whether moving a few fire stations can speed up London's five slowest boroughs without making any borough worse. Before looking at 2026, we wrote the targets and pass marks. On January–July 2026 the layout passed under three travel models: 13 to 16 seconds faster in those boroughs, no borough one second or more worse. We also found that on about 13% of calls the local engine looks free but isn't sent — those calls are about two and a half minutes slower, so relocation alone has a ceiling. We also tested our method on real engine moves during station rebuilds, and that test failed. Afterwards we found the log had some engines at the wrong station, including a move it never showed. We predicted that hidden move's effect before looking: right direction, but about 20% too small, so it also missed a pass mark. That's why we call our Part 2 gains modelled, not proven.
 
 ## What not to lead with
 
@@ -71,3 +75,5 @@ We asked whether moving a few fire stations can speed up London's five slowest b
 - MAE a few seconds better than Kolesar as the whole story
 - Megacity maps as transfer proof
 - “We invented fire-station placement”
+- Overlapping rebuilds as the reason Test A failed (they were modelled; see `docs/results.md` §3.5)
+- Test A or Test C as a pass, or “nearly passed”

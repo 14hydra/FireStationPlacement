@@ -1,3 +1,6 @@
+> **OLD DRAFT: do not use or copy from this.** Replaced by `docs/paper/paper_updated_asi.md` (marked 2026-12-14). It overclaims
+> ("conclusively prove"), has missing citations, and does not include Tests A and C. `paper_filled.pdf` is the same old draft.
+
 <!-- Filled via ASI Gemini chat (gemini-bridge) from outline:
      /Users/sarpakalin/Downloads/paper - Google Docs.pdf
      Chat: https://gemini.google.com/app/a96a93a3c423f1be

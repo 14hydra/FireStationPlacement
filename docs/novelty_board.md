@@ -22,13 +22,15 @@ We learn how London’s streets slow fire engines, check that on a real station 
 
 ## 60–90 s interview pitch
 
-We asked whether moving a few fire stations can speed up London's five slowest boroughs without making any borough worse. Before looking at 2026, we wrote the targets and pass marks. On January–July 2026 the layout passed under three travel models: 13 to 16 seconds faster in those boroughs, no borough one second or more worse. We also found that on about 13% of calls the local engine looks free but isn't sent — those calls are about two and a half minutes slower, so relocation alone has a ceiling. The main limit: times are modelled; stations have not moved yet.
+We asked whether moving a few fire stations can speed up London's five slowest boroughs without making any borough worse. Before looking at 2026, we wrote the targets and pass marks. On January–July 2026 the layout passed under three travel models: 13 to 16 seconds faster in those boroughs, no borough one second or more worse. We also found that on about 13% of calls the local engine looks free but isn't sent — those calls are about two and a half minutes slower, so relocation alone has a ceiling. The main limit: these gains are modelled; no station has moved. We also ran two fixed tests on real engine moves during rebuilds, and both failed: one mostly because the log had engines at the wrong station, the other with the right direction but about 20% too small.
 
 ## Limits to say out loud (interview strength)
 
-- **Test A (real rebuilds) FAILED** on the fixed marks (`docs/results.md` §3.4). Part 2 stays modelled. The miss is
-  concentrated in the overlapping Dockhead–Deptford pair; clean events are much closer (exploratory MAE ~12 s) — that
-  explains the failure mode, it does **not** create a pass.
+- **Test A (real rebuilds) FAILED** on the fixed marks (`docs/results.md` §3.4). Part 2 stays modelled. The two big
+  misses (Dockhead, Deptford) trace mainly to wrong engine locations in the log (§3.5). With true locations the error per
+  event falls from 31.7 s to 10.2 s, but we found that after the result, so it does **not** create a pass.
+- **Test C (Old Kent Road's unlogged move) FAILED**, 2 of 3 marks (§3.6). Predicted +71 s before looking; recorded +89 s
+  [77, 102]. Right direction, about 20% too small. One event only.
 - Results are modelled on new calls; no station has moved for Part 2.
 - Borough averages are protected; ~1.5–2% of calls are still 30+ s slower.
 
@@ -39,7 +41,8 @@ We asked whether moving a few fire stations can speed up London's five slowest b
 - Citywide Move-10 (~2–6 s) as the headline
 - NYC / megacity open data as full proof of transfer
 - PDF or conformal intervals as the main result
-- That Test A passed, or that dropping Dockhead/Deptford after the fact makes it a pass
+- That Test A or Test C passed, or that dropping or correcting Dockhead/Deptford after the fact makes Test A a pass
+- That overlapping rebuilds caused Test A's misses (the test modelled the overlaps)
 
 ## Figures
 
@@ -51,11 +54,14 @@ We asked whether moving a few fire stations can speed up London's five slowest b
 - `data/figures/final/17_megacity_pdf_check.png` — other cities under travel-time noise (check only)  
 - `data/figures/final/18_relocation_test_a.png` — Test A FAIL (recorded vs predicted)  
 - `data/figures/final/19_target_count_sensitivity.png` — after-fact k=3/5/7 check  
+- `data/figures/final/20_engine_positions.png` / `21_relocation_diagnosis.png` — real engine moves, on the board  
 
 Regenerate:
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/build_clear_final_figures.py
 PYTHONPATH=src .venv/bin/python scripts/build_project_infographic.py
+.venv/bin/python scripts/plot_engine_positions.py
+.venv/bin/python scripts/plot_relocation_diagnosis.py
 .venv/bin/python scripts/build_synopsis_poster.py
 ```

@@ -3,7 +3,7 @@
 
 Hierarchy (judges read this in <10 s):
   Header  title + authors
-  Hero    11 map | question + pass marks + 2026 PASS strip
+  Hero    11 map | question + pass marks + 2026 PASS strip + real engine moves (20, 21)
   Mid     12 three-model chart | 13 no-borough-worse
   Bottom  01 travel accuracy | 09 2014 closure | 14 significance
   Footer  honest caveats
@@ -78,18 +78,23 @@ CAPTIONS = {
     "11": "Main layout on 2026 calls: where first-engine times get faster or slower after 10 Rule B moves.",
     "12": "Target-borough gain under three travel models — 2025 background vs fixed 2026 test (PASS).",
     "13": "Every borough's 2026 change: targeted Move 10 protects all; citywide/planner do not under Kolesar.",
+    "20": "The log had engines at the wrong station during 2013–16 rebuilds. We found this from trip times; local news supports it.",
+    "21": "True locations cut Test A's error from 31.7 to 10.2 s per move. Test C (hidden move): predicted +71 s, recorded +89 s.",
     "01": "Method: street-learned travel time — placement MAE 45.5 s vs classic 53.8 s (not the headline).",
     "09": "Reality check: 2014 station closures — learned dispatch corr 0.59 vs nearest 0.42.",
     "14": "What is new: promise-first PASS + recorded missing-engine gap + streets checked on a real closure.",
 }
 FOOTER = (
     "Caveats: results are modelled on new calls — no station has moved. "
-    "Test A (real 2013–16 rebuilds) FAILED fixed marks — Part 2 not yet validated by physical moves "
-    "(miss clusters in overlapping Dockhead–Deptford rebuilds). "
+    "Two fixed tests on real engine moves FAILED, so Part 2 is not yet validated by physical moves: "
+    "Test A (6 moves; its two big misses trace mainly to wrong engine locations in the log, found afterwards) and "
+    "Test C (1 move; right direction, about 20% too small). "
     "Protection is for borough averages (~1.5–2% of calls still 30+ s slower). "
     "Rule B layout chosen after 2025; 2026 is the confirmatory test. "
     "Travel MAE ~21% of a typical drive; ML vs formulas changes siting by <1 s."
 )
+
+REAL_HEAD = "Checked on real engine moves: two fixed tests, both FAILED"
 
 _FONT_CACHE: dict[tuple[str, int], ImageFont.FreeTypeFont | ImageFont.ImageFont] = {}
 
@@ -276,7 +281,16 @@ def build_png() -> Path:
         draw.text((cx + cell_w // 2, qy + 95), lab, font=_font(22), fill=MUTED, anchor="mt")
 
     qy += cell_h + 28
-    _text((qx, qy), GAP_LINE, font=_font(26), fill=ORANGE, max_width=rr - rl - 72, line_gap=8)
+    qy = _text((qx, qy), GAP_LINE, font=_font(26), fill=ORANGE, max_width=rr - rl - 72, line_gap=8)
+
+    # Real engine moves: where the engines were | why Test A missed
+    qy = _text((qx, qy + 26), REAL_HEAD, font=_font(28, bold=True), fill=BLUE) + 10
+    cw = (rr - rl - 72 - g) // 2
+    cap_y = y0 + hero_h - 100
+    for i, (name, key) in enumerate((("20_engine_positions.png", "20"), ("21_relocation_diagnosis.png", "21"))):
+        x = qx + i * (cw + g)
+        _fit(_load(name), (x, qy, x + cw, cap_y - 8))
+        _text((x + 4, cap_y), CAPTIONS[key], font=_font(24), fill=MUTED, max_width=cw - 8, line_gap=8)
 
     y2 = y0 + hero_h + g
 
@@ -441,6 +455,7 @@ def build_html() -> Path:
   .metric .val {{ font-size: 13pt; font-weight: 700; }}
   .metric .lab {{ font-size: 7.5pt; color: var(--muted); margin-top: 0.02in; }}
   .gap {{ font-size: 9pt; color: var(--orange); font-weight: 600; line-height: 1.3; margin: 0; }}
+  .real {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.1in; flex: 1; min-height: 0; }}
   .mid, .bottom {{
     display: grid;
     gap: 0.14in;
@@ -490,6 +505,11 @@ def build_html() -> Path:
         <p class="meta">{LAYOUT_LINE}</p>
         <div class="metrics">{metrics_html}</div>
         <p class="gap">{GAP_LINE}</p>
+        <h2 style="margin-top:0.08in">{REAL_HEAD}</h2>
+        <div class="real">
+          <div class="card">{fig("20_engine_positions.png", "Where the engines really were")}{cap(CAPTIONS["20"])}</div>
+          <div class="card">{fig("21_relocation_diagnosis.png", "Why Test A missed")}{cap(CAPTIONS["21"])}</div>
+        </div>
       </div>
     </div>
     <div class="mid">
@@ -554,6 +574,8 @@ PYTHONPATH=src .venv/bin/python scripts/build_project_infographic.py
 |---|---|---|
 | Hero left | `11_part2_map.png` | Where calls get faster/slower |
 | Hero right | *(text)* | Question + pass marks + 2026 PASS |
+| Hero right, left | `20_engine_positions.png` | Where engines really were (`scripts/plot_engine_positions.py`) |
+| Hero right, right | `21_relocation_diagnosis.png` | Why Test A missed (`scripts/plot_relocation_diagnosis.py`) |
 | Mid left | `12_part2_three_models.png` | Three-model target gain |
 | Mid right | `13_part2_no_borough_worse.png` | Every borough protected |
 | Bottom 1 | `01_travel_time_accuracy.png` | Method (MAE) |

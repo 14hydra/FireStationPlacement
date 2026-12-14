@@ -4,7 +4,9 @@
 Does **not** change pass/fail. Uses ``relocation_test.csv`` only (no new attendance reads).
 
 1. Events 1–3, 5, 6 (without Dockhead) — promised secondary in the prediction.
-2. Events 1–3, 5 only (drop the Dockhead–Deptford overlapping pair) — exploratory isolation.
+2. Events 1–3, 5 only (drop Dockhead and Deptford) — exploratory isolation.
+
+The two large misses trace mainly to wrong engine locations in the log, not to overlapping rebuilds (docs/results.md 3.5).
 
 Pass marks applied the same way as the primary test, for reporting only.
 
@@ -116,9 +118,9 @@ def main() -> int:
     ax.set_ylim(lim)
     ax.set_xlabel("Recorded DiD effect (s)")
     ax.set_ylabel("Predicted LightGBM busy (s)")
-    ax.set_title("Test A: real relocations — FAIL concentrated in Dockhead–Deptford pair")
+    ax.set_title("Test A: real relocations — FAIL, mostly from two events")
     ax.scatter([], [], c="#1d5bbf", label="Other scored events")
-    ax.scatter([], [], c="#c2410c", label="Overlapping pair (large miss)")
+    ax.scatter([], [], c="#c2410c", label="Large miss: wrong engine locations in the log")
     ax.legend(frameon=False, loc="upper left")
     ax.set_aspect("equal", adjustable="box")
     fig.tight_layout()

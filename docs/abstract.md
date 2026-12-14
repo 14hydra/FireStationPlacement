@@ -17,27 +17,28 @@ under LightGBM and two distance formulas, and no borough 1 s or more slower.
 
 On held-out 2025 calls, 15 relocations sped up the target boroughs by 14.1-17.2 s, passing both marks; 10 relocations
 missed by 0.2 s under one model. A later search limited to sites near commercial or industrial land passed with 10
-relocations (10.8-14.3 s). A citywide search gives these boroughs about half as much. The model's 18 s outer- London
-under-prediction is constant across trip lengths, so it cancels between layouts.
+relocations (10.8-14.3 s). A citywide search gives these boroughs about half as much.
 
-A prediction fixed before using January-July 2026 calls passed in full: 13.0-16.1 s faster, no borough slower. The gain
-is concentrated: 25-36 s in Havering and Redbridge, bringing Havering within the 6-minute target under every model.
-Small, targeted relocations can give the worst-served areas a clear gain with every borough protected.
+A prediction fixed before using January-July 2026 calls passed in full: 13.0-16.1 s faster, no borough 1 s or more
+slower. The gain is concentrated: 25-36 s in Havering and Redbridge, bringing Havering within the 6-minute target under
+every model. Two fixed tests on real temporary engine moves failed, so these gains remain modelled. In our models,
+targeted relocations clearly help the worst-served areas while protecting every borough's average.
 
 ---
 
-**Word count:** 248 (ISEF limit 250)
+**Word count:** 249 (ISEF limit 250)
 
 **Keywords:** fire station location; emergency response equity; travel time; LightGBM; London Fire Brigade
 
-**One-sentence pitch:** We learn how London's streets slow fire engines, write a pass/fail promise before seeing 2026, and
-show that moving a few stations can give the slowest boroughs 13-16 s faster help with no borough worse — while also
-finding a recorded ~2½-minute delay when the local engine looks free but isn't sent.
+**One-sentence pitch:** We learn how London's streets slow fire engines, write a pass/fail promise before seeing 2026,
+and show that moving a few stations can give the slowest boroughs 13-16 s faster help (modelled) with no borough 1 s or
+more worse — while also finding a recorded ~2½-minute delay when the local engine looks free but isn't sent.
 
-**Novelty (board):** promise-first 2026 PASS + missing-engine gap (+148 s on ~13% of calls) + street-learned times checked
-on the 2014 closures. Honest limit: pre-registered Test A on real rebuilds **FAILED** (overlapping moves). Details:
-`docs/novelty_board.md`. Competition board: `data/figures/synopsis_poster/synopsis_poster.png`
-(copy: `docs/synopsis_board_copy.md`).
+**Novelty (board):** promise-first 2026 PASS + missing-engine gap (+148 s on ~13% of calls) + street-learned times
+checked on the 2014 closures. Honest limit: both fixed tests on real engine moves **FAILED**: Test A (mainly wrong
+engine locations in the log, found afterwards) and Test C (right direction, about 20% too small). Details:
+`docs/novelty_board.md`. Competition board: `data/figures/synopsis_poster/synopsis_poster.png` (copy:
+`docs/synopsis_board_copy.md`).
 
 ---
 

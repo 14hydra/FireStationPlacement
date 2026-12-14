@@ -23,7 +23,7 @@ On held-out 2026 calls, Rule B Move-10 passed all pre-registered criteria, reduc
 ≤
 20
  s
-≤20 s threshold), concentrated in overlapping concurrent rebuilds. All relocation gains remain modelled; no stations have physically moved.
+≤20 s threshold). Its two largest misses were later traced mainly to wrong engine locations in the mobilisation log. A further fixed test on one relocation the log had hidden (Test C) predicted the right direction but too small an effect (+70.9 s against +89.2 s recorded) and also failed. All relocation gains remain modelled; no stations have physically moved.
 1. Introduction
 The Response-Time Gap in Outer London
 In structural fires and life-threatening emergencies, arrival time directly governs survivability and property loss. While Greater London maintains a dense fire station network, attendance times are uneven: outer boroughs with sparser road grids and longer drive segments—specifically Hillingdon, Havering, Enfield, Bromley, and Redbridge in 2024—consistently experience the slowest first-engine responses.
@@ -53,7 +53,7 @@ Data Sources
 All analyses rely on public, anonymised administrative and geospatial records:
 London Fire Brigade (LFB) Incident and Mobilisation Records (London Datastore, 2009–2026): origin station, turnout time, travel time, and incident coordinates (London Fire Brigade, 2022).
 Street Network Geometry: Directed OpenStreetMap drive graph (osmnx / NetworkX) enriched with street attributes (road class, speed limits, lanes, signals, one-way restrictions, turns).
-Historical Natural Experiments: The January 2014 ten-station closures (studied previously by Taylor, 2017) and the 2013–2016 temporary station rebuilds (used for real-relocation Test A).
+Historical Natural Experiments: The January 2014 ten-station closures (studied previously by Taylor, 2017) and the 2013–2016 temporary station rebuilds (used for real-relocation Tests A and C).
 Core Modelling Pipeline
 Our pipeline consists of three modular stages:
 Street-Learned Travel-Time Model (LightGBM): Gradient-boosted decision trees predict driving time (in seconds, separate from turnout) from routed street characteristics, time of day, and contextual features. Station IDs are strictly excluded so the model can score candidate sites where no station currently exists.
@@ -78,7 +78,9 @@ Because future station relocations cannot be observed directly, we pre-registere
 ≤
 20
  s
-≤20 s.
+≤20 s.
+Fixed Follow-Up on an Unlogged Relocation (Test C)
+While diagnosing Test A we found that Old Kent Road's engine had worked from Deptford from October 2013 to March 2015 but was logged under its home station. We fixed a prediction for its area, using the same method and the same three marks, before examining any attendance times there, and ran the test once on December 14, 2026. All three marks were needed to pass.
 3. Data Analysis and Results
 Primary Result: 2026 Pre-Registered Equity Test (PASS)
 On unused Jan–Jul 2026 LFB calls, the pre-registered Rule B Targeted Move-10 layout targeting London's five slowest 2024 boroughs (Hillingdon, Havering, Enfield, Bromley, Redbridge) passed all criteria in full.
@@ -86,16 +88,16 @@ Evaluation Scorer	Target Boroughs
 Δ (
 k=5)	Worst Non-Target Borough
 Δ	Pre-Registered Pass Threshold	Status
-Street-Learned LightGBM	−13.7 s	+0.4 s
+Street-Learned LightGBM	−13.7 s	0.0 s
 ≤−10.0 s & worst
 <+1.0 s	PASS
-Road-Distance Kolesar	−16.1 s	+0.4 s
+Road-Distance Kolesar	−16.1 s	+0.1 s
 ≤−10.0 s & worst
 <+1.0 s	PASS
 Straight-Line Kolesar	−13.0 s	+0.4 s
 ≤−10.0 s & worst
 <+1.0 s	PASS
-Note: All placement gains are modelled on held-out Jan–Jul 2026 calls; no stations have physically moved. Outer-drive calibration slope on 2026 calls is 1.04 [95% CI: 1.01, 1.07], confirming that long outer-borough drives are well calibrated.
+Note: All placement gains are modelled on held-out Jan–Jul 2026 calls; no stations have physically moved. Outer-drive calibration slope on 2026 calls is 1.04 [95% CI: 1.01, 1.07], supporting the modelled differences in outer-borough drive times.
 Target-Count Sensitivity (Post-Hoc Check)
 To test whether the result depends heavily on choosing
 𝑘
@@ -157,8 +159,14 @@ Primary Result: Busy-engine LightGBM achieved an MAE of ~31.7 s (failing the
 20
  s
 ≤20 s mark).
-Failure Mode Diagnosis: Error was heavily concentrated in the overlapping Dockhead–Deptford concurrent rebuilds, where two neighboring stations were displaced simultaneously.
-Exploratory Diagnostics (Not a Pass): A secondary check excluding Dockhead still failed. An exploratory drop of both Dockhead and Deptford reduced MAE to ~11.7 s and met the marks, which diagnoses concurrent neighboring moves as the primary failure mode—but does not convert Test A into a pass.
+Failure Diagnosis (After the Result): The two largest errors were at Dockhead (−57 s) and Deptford (+86 s). The test already modelled overlapping rebuilds, so overlap does not explain them. Trip times showed that the log had placed engines at the wrong station: Old Kent Road's and Dockhead's engines worked from Deptford while logged under their home stations. Local news reports support these moves. The same check found no such error in data from 2017 to July 2026.
+Corrected Locations (Not a Pass): With true engine locations and everything else unchanged, MAE fell from 31.7 s to 10.2 s, and the overall prediction fell from 67.1 s to 42.5 s against 49.4 s [95% range: 42.4, 56.9] recorded. Because this correction was made after seeing the results, Test A remains a fail.
+Follow-Up on a Hidden Relocation: Test C (FAIL, 2 of 3 Marks)
+While Old Kent Road's engine was at Deptford, recorded attendance in its area was 89.2 s slower [95% range: 76.6, 101.9] relative to the rest of London. The prediction fixed in advance was +70.9 s:
+Direction: pass (the recorded range is entirely above 0).
+Size: fail (the prediction is 5.7 s below the recorded range).
+Error: pass (18.3 s, within the 20 s mark).
+If the engine had stayed at Old Kent Road, as logged, the same model expects only +1.4 s, so the result supports the corrected location. It is one event covering five 0.9 km map cells in inner London.
 Supporting Method Results (Travel-Time Accuracy, Reliability, and Noise Checks)
 While the Part 2 equity test is our primary claim, the underlying travel-time and dispatch components were verified through several supporting benchmarks:
 Point Accuracy (2025 Held-Out LFB Calls): LightGBM outperformed road-distance Kolesar on both first-engine home-station trips (45.5 s vs. 53.8 s MAE) and all trips (~57.6 s vs. 68.7 s MAE).
@@ -177,17 +185,18 @@ r≈0.44 and MAE
 ≈55 s. Because open CAD data omit the actual responding company, this is a weak-label check rather than LFB-grade origin-destination validation.
 4. Discussion and Limitations
 Interpreting the 2026 Pass Alongside the Test A Fail
-Our results present a clear, scientifically honest picture. On one hand, the pre-registered 2026 equity test demonstrates that street-aware travel-time modelling can identify targeted station relocations that save 13.0 to 16.1 seconds in London's slowest boroughs without harming any other borough—and these gains hold even when re-evaluated by traditional distance-based formulas. Addressing the 13.2% missing-local-engine gap (+148 s penalty) via empirical dispatch modelling was essential to making those predictions realistic.
-On the other hand, the failure of Test A imposes an important boundary on what we can claim. When multiple neighboring stations are displaced at the same time (as in the overlapping Dockhead–Deptford rebuilds), local dispatch dynamics and secondary-unit cascades shift in ways our current static busy-rate model does not fully capture. Consequently, while our single-station and well-separated relocation estimates are well calibrated, concurrent multi-station moves in adjacent catchment areas remain a known modelling limitation.
+Our results present a clear, scientifically honest picture. On one hand, the pre-registered 2026 equity test demonstrates that street-aware travel-time modelling can identify targeted station relocations that save a modelled 13.0 to 16.1 seconds in London's slowest boroughs with no borough 1 s or more slower on average—and these gains hold even when re-evaluated by traditional distance-based formulas. The predictions allow for busy engines, but relocation alone cannot close the 13.2% missing-local-engine gap (+148 s).
+On the other hand, both tests on real engine moves failed their fixed marks, which limits what we can claim. Test A's largest errors came mainly from wrong engine locations in the log rather than from the travel model, but we established that only after seeing the results. Test C, fixed in advance, shows that the method recognised a real relocation and its direction but underestimated its size by about 20%. With corrected locations, the model also predicted too little slowing in all five Test A events where attendance got slower. We noticed this pattern afterwards, and it does not show that the Part 2 gains are too small, because those are gains from new sites in outer London.
 Key Limitations
 Modelled Gains Only: No fire station has physically moved; all Part 2 savings are counterfactual simulations on recorded 2026 calls.
-Concurrent-Move Limitation: As exposed by Test A, simultaneous relocations of neighboring stations can degrade prediction accuracy due to coupled queuing effects.
+Not Confirmed on Real Moves: Tests A and C both failed. The real moves were temporary and mostly made areas slower, while Part 2 predicts gains.
+Log Accuracy: Engine locations come from the mobilisation log, which was wrong for two stations during the 2013–2016 rebuilds. The corrected locations are inferred from trip times and news reports; LFB has not confirmed them.
 Real-World Site Constraints: Mathematical optimization identifies high-performing street nodes, not real-estate availability, construction costs, or local zoning constraints.
 External Data Limits: Neither the synthetic megacity noise check nor the weak-label NYC FDNY check provides true origin-destination mobilisation validation outside London.
 Next Steps
-Future work should couple the street-learned travel-time model with a dynamic, coupled queuing simulator capable of handling concurrent neighboring relocations, re-testing against the full 2013–2016 rebuild dataset before any operational policy recommendations are made.
+We will ask LFB to confirm where the Old Kent Road and Dockhead engines worked in 2013–2016, and score the fixed August–December 2026 prediction once those calls are released. Future work should examine why the model underestimates slowing when an engine moves away, and test any change on relocations not used here, before any operational recommendation is made.
 5. Conclusion
-By shifting from distance-only travel-time formulas to street-learned gradient-boosted trees paired with empirical busy-engine dispatch, we demonstrated that a targeted 10-station relocation (Rule B Move-10) passes strict pre-registered 2026 equity criteria: saving 13.0–16.1 s in London’s five slowest boroughs while keeping every other borough within +0.4 s of baseline. At the same time, our pre-registered real-relocation test (Test A) failed on overlapping concurrent rebuilds (MAE ~31.7 s), underscoring that modelled gains must be treated as a decision-support tool rather than a guarantee—especially when neighboring stations move simultaneously.
+By shifting from distance-only travel-time formulas to street-learned gradient-boosted trees paired with empirical busy-engine dispatch, we found that a targeted 10-station relocation (Rule B Move-10) passes strict pre-registered 2026 equity criteria: a modelled saving of 13.0–16.1 s in London’s five slowest boroughs, with no borough more than 0.4 s slower on average. Both fixed tests on real engine moves failed: Test A mainly because of wrong engine locations in the log, and Test C because the predicted effect was about 20% too small. The modelled gains should therefore be treated as decision support, not a guarantee.
 References
 Church, R., & ReVelle, C. (1974). The maximal covering location problem. Papers of the Regional Science Association, 32(1), 101–118.
 Kolesar, P., Walker, W., & Hausner, J. (1975). Determining the relation between fire engine travel times and travel distances in New York City. Operations Research, 23(4), 614–627.
