@@ -1,0 +1,75 @@
+{
+ "recorded_s": 89.2,
+ "lo": 76.6,
+ "hi": 101.9,
+ "recorded_per_window": {
+  "soon after": [
+   84.5,
+   68.5,
+   100.3
+  ],
+  "all home": [
+   94.0,
+   78.5,
+   108.9
+  ]
+ },
+ "primary": {
+  "predicted_s": 70.94,
+  "1_direction": true,
+  "2_in_range": false,
+  "error_s": -18.3,
+  "3_error_20s": true
+ },
+ "all_pass": false,
+ "other_models": {
+  "lightgbm / free": {
+   "predicted_s": 77.27,
+   "1_direction": true,
+   "2_in_range": true,
+   "error_s": -11.9,
+   "3_error_20s": true
+  },
+  "lightgbm / busy": {
+   "predicted_s": 70.94,
+   "1_direction": true,
+   "2_in_range": false,
+   "error_s": -18.3,
+   "3_error_20s": true
+  },
+  "kolesar(road_km) / free": {
+   "predicted_s": 50.54,
+   "1_direction": true,
+   "2_in_range": false,
+   "error_s": -38.7,
+   "3_error_20s": false
+  },
+  "kolesar(road_km) / busy": {
+   "predicted_s": 51.47,
+   "1_direction": true,
+   "2_in_range": false,
+   "error_s": -37.7,
+   "3_error_20s": false
+  },
+  "kolesar(crow_km) / free": {
+   "predicted_s": 48.06,
+   "1_direction": true,
+   "2_in_range": false,
+   "error_s": -41.2,
+   "3_error_20s": false
+  },
+  "kolesar(crow_km) / busy": {
+   "predicted_s": 46.64,
+   "1_direction": true,
+   "2_in_range": false,
+   "error_s": -42.6,
+   "3_error_20s": false
+  }
+ },
+ "positions_as_logged_error_s": -87.8,
+ "code_checks": {
+  "predicted, as logged": 0.003,
+  "predicted, true positions": 0.046,
+  "recorded": 0.005
+ }
+}

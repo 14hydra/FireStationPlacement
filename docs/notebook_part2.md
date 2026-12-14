@@ -83,6 +83,22 @@ what you thought at each step; this file can't record that. Times are local (Pac
 - Recorded 2024 time plus modelled change: Havering goes under 360 s under every model in both years; Bromley is on the
   line; Hillingdon and Enfield stay over. Source: results.md 5.8.
 
+### 2026-12-14: Test C, Old Kent Road's unlogged move (run once) — failed, 2 of 3 marks
+
+- Why: checking Test A's misses (results.md 3.5) showed the log had hidden a real move. Old Kent Road's engine worked from
+  Deptford from October 2013 to March 2015. Prediction fixed, committed and pushed before looking at its response times.
+- Recorded: area 89.2 s slower [76.6, 101.9] while the engine was away. Predicted: +70.9 s.
+
+| Pass mark | Result |
+|---|---|
+| 1. Recorded range above 0 | **Pass** |
+| 2. Prediction inside the range | **Fail:** 5.7 s below it |
+| 3. Within 20 s | **Pass:** 18.3 s too small |
+
+- Meaning: right direction, effect too small. The engine's true position is supported (the log's position predicts +1.4 s).
+- Test A (also failed, results.md 3.4) is not changed by this.
+- Source: results.md 3.6; data/figures/validation/relocations/okr_test/result.json.
+
 ### What we would do next (for the "further research" question)
 
 - Score the 2026 August-December calls when released, as a second check (not part of the fixed test).

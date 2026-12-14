@@ -64,7 +64,7 @@ Asked for at the second eMentor meeting. Source: `scripts/travel_time_distributi
 
 So the 60 s / 37 s figures are about a fifth of a typical drive. That is large for a single trip; placement uses the
 *change* in time between layouts, where an error tied to the address (an unusual access, a slow last street) appears on
-both sides and should largely cancel (argued, not tested directly; the 2014 closure test is the direct check; the relocation test, 3.4, failed, and 3.5 explains why).
+both sides and should largely cancel (argued, not tested directly; the 2014 closure test is the direct check; the relocation tests, 3.4 and 3.6, failed; 3.5 explains 3.4).
 
 **Distribution (placement trips, July to December 2025, 44,847 trips):**
 
@@ -763,8 +763,47 @@ Limits:
 - The models still predict too little slowing in all five events that got slower.
 - One coding error was found and fixed while writing this: an engine at its temporary base was first counted as a visitor
   there, which gave Deptford -47.1 s. The fix changes nothing when Test A's own positions are used.
-- **Old Kent Road's own area has not been looked at.** It is a real relocation no test has scored, and its
-  prediction is now fixed in `docs/prediction_old_kent_road.md` (Test C, not yet run).
+- Old Kent Road's own area was not looked at for this diagnosis. Its prediction was then fixed in
+  `docs/prediction_old_kent_road.md` and tested once (Test C, 3.6).
+
+### 3.6 Test C: Old Kent Road's unlogged move (fixed prediction, run once 2026-12-14) — FAILED (2 of 3 marks)
+
+Prediction and pass marks: `docs/prediction_old_kent_road.md`, committed (67fc0c7) and pushed to GitHub before any attendance
+time in this area was looked at. Source: `scripts/okr_relocation_test.py`,
+`data/figures/validation/relocations/okr_test/result.json`. All code checks passed first (largest gap 0.046 s).
+
+While Old Kent Road's engine worked from Deptford, its area (5 cells, 764 calls) was **89.2 s slower [76.6, 101.9]** than
+after it returned, relative to the rest of London. Primary model (LightGBM, busy engines): **+70.9 s**.
+
+| Pass mark (all three needed) | Result |
+|---|---|
+| 1. Direction: recorded range entirely above 0 | **pass**: [76.6, 101.9] |
+| 2. Size: +70.9 s inside the recorded range | **fail**: 5.7 s below its lower end |
+| 3. Error: within 20 s | **pass**: 18.3 s too small |
+
+| Compared with | Recorded (s) [95 %] | Predicted (s) |
+|---|---|---:|
+| Soon after the return | +84.5 [68.5, 100.3] | +65.8 |
+| All stations home | +94.0 [78.5, 108.9] | +76.1 |
+
+| Model (average of both windows) | Predicted (s) | Error (s) | Meets all three? |
+|---|---:|---:|---|
+| **LightGBM, busy (primary)** | **+70.9** | **-18.3** | **no (size)** |
+| LightGBM, free | +77.3 | -11.9 | yes, but does not count |
+| Road Kolesar, busy / free | +51.5 / +50.5 | -37.7 / -38.7 | no |
+| Straight-line Kolesar, busy / free | +46.6 / +48.1 | -42.6 / -41.2 | no |
+| Primary model if the log's position were right | +1.4 | -87.8 | (rival explanation) |
+
+Reading:
+- **Test C failed.** As fixed beforehand, a fail on size in the right direction means the models know that moving an engine
+  matters, but not by how much. The primary model gave about four fifths of the recorded effect.
+- The engine's true position (3.5) is supported: with the engine at Old Kent Road, as logged, the model expects almost no
+  change (+1.4 s), far below the recorded range. This supports the cause found for Test A's misses. Test A stays a fail.
+- The primary model again predicts too little slowing, as in every slowed event in 3.5. This pattern was noticed
+  after the fact. It does not show that Part 2's gains are too small: those are gains from new sites in outer London.
+- LightGBM with free engines would have met all three marks, but it was not the fixed primary model, and one event cannot
+  show that one model is better than another.
+- One event and 5 cells in inner London. The range covers chance in which calls happened, not other changes in the area.
 
 ---
 
