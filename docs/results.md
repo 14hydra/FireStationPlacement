@@ -699,6 +699,18 @@ Reading:
 - The direction of the errors on the clean events is mostly too small (models under-predict how much slower an area gets),
   consistent with the 2014 test (+67.5 predicted against +70.5 recorded).
 
+**Secondary / exploratory (after the FAIL; does not change the verdict).** Source:
+`scripts/relocation_secondary.py`, `validation/relocations/secondary/`. The prediction promised a secondary score on
+events 1–3, 5 and 6 (without Dockhead). That set still fails (Deptford’s +86 s error remains; MAE 26.6 s; overall
+predicted 75.7 s outside recorded 51.6 [35.9, 67.1]). An *exploratory* isolation that also drops Deptford (events 1–3, 5
+only) would meet all three marks (direction OK; overall predicted 76.2 s inside recorded 86.8 [71.3, 102.6]; MAE
+11.7 s). That is an explanation of *where* the method breaks (overlapping concurrent rebuilds), not a pass — events
+cannot be dropped after seeing results. Figure: `secondary/recorded_vs_predicted.png`.
+
+**Reproducibility note (2026-12-09):** re-running `relocation_test.py --check-2014` with current code drifts LightGBM
+busy to ~68.8 s (vs the Test A gate’s 67.5 s). The historical gate snapshot that allowed the one-shot run is kept in
+`check_2014/summary.json`. Kolesar numbers are unchanged.
+
 ### 3.5 Why Test A missed Dockhead and Deptford (after the fact, 2026-12-13; Test A stays a fail)
 
 Source: `scripts/diagnose_relocation_misses.py`, `data/figures/validation/relocations/diagnosis/` (diagnosis.json,
@@ -753,18 +765,6 @@ Limits:
   there, which gave Deptford -47.1 s. The fix changes nothing when Test A's own positions are used.
 - **Old Kent Road's own area has not been looked at.** It is a real relocation no test has scored, and its
   prediction is now fixed in `docs/prediction_old_kent_road.md` (Test C, not yet run).
-
-**Secondary / exploratory (after the FAIL; does not change the verdict).** Source:
-`scripts/relocation_secondary.py`, `validation/relocations/secondary/`. The prediction promised a secondary score on
-events 1–3, 5 and 6 (without Dockhead). That set still fails (Deptford’s +86 s error remains; MAE 26.6 s; overall
-predicted 75.7 s outside recorded 51.6 [35.9, 67.1]). An *exploratory* isolation that also drops Deptford (events 1–3, 5
-only) would meet all three marks (direction OK; overall predicted 76.2 s inside recorded 86.8 [71.3, 102.6]; MAE
-11.7 s). That is an explanation of *where* the method breaks (overlapping concurrent rebuilds), not a pass — events
-cannot be dropped after seeing results. Figure: `secondary/recorded_vs_predicted.png`.
-
-**Reproducibility note (2026-12-09):** re-running `relocation_test.py --check-2014` with current code drifts LightGBM
-busy to ~68.8 s (vs the Test A gate’s 67.5 s). The historical gate snapshot that allowed the one-shot run is kept in
-`check_2014/summary.json`. Kolesar numbers are unchanged.
 
 ---
 
