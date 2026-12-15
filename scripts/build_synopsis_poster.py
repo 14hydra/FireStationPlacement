@@ -76,10 +76,11 @@ GAP_LINE = (
 )
 CAPTIONS = {
     "11": "Main layout on 2026 calls: where first-engine times get faster or slower after 10 Rule B moves.",
-    "12": "Target-borough gain under three travel models — 2025 background vs fixed 2026 test (PASS).",
+    "12": "Target-borough gain under three travel models with 95% bootstrap CIs — 2025 vs fixed 2026 test (PASS).",
     "13": "Every borough's 2026 change: targeted Move 10 protects all; citywide/planner do not under Kolesar.",
     "20": "The log had engines at the wrong station during 2013–16 rebuilds. We found this from trip times; local news supports it.",
     "21": "True locations cut Test A's error from 31.7 to 10.2 s per move. Test C (hidden move): predicted +71 s, recorded +89 s.",
+    "22": "Recorded missing-local-engine gap: 13.2% of 2024 calls, +148 s — relocation alone cannot fix all of that.",
     "01": "Method: street-learned travel time — placement MAE 45.5 s vs classic 53.8 s (not the headline).",
     "09": "Reality check: 2014 station closures — learned dispatch corr 0.59 vs nearest 0.42.",
     "14": "What is new: promise-first PASS + recorded missing-engine gap + streets checked on a real closure.",
@@ -307,21 +308,23 @@ def build_png() -> Path:
 
     y3 = y2 + mid_h + g
 
-    # --- Bottom method strip: 01 | 09 | 14 ---
+    # --- Bottom method/limit strip: 22 gap | 01 travel | 09 closure | 14 novelty ---
     footer_h = 110
     bottom_h = H - m - footer_h - g - y3
-    third = (W - 2 * m - 2 * g) // 3
+    n_bottom = 4
+    col_w = (W - 2 * m - (n_bottom - 1) * g) // n_bottom
     fig_bh = int(bottom_h * 0.72)
     for i, (name, key) in enumerate(
         (
+            ("22_missing_engine_gap.png", "22"),
             ("01_travel_time_accuracy.png", "01"),
             ("09_closure_2014.png", "09"),
             ("14_project_significance.png", "14"),
         )
     ):
-        x = m + i * (third + g)
-        _fit(_load(name), (x, y3, x + third, y3 + fig_bh))
-        _caption_under((x, y3 + fig_bh + 8, x + third, y3 + bottom_h), CAPTIONS[key])
+        x = m + i * (col_w + g)
+        _fit(_load(name), (x, y3, x + col_w, y3 + fig_bh))
+        _caption_under((x, y3 + fig_bh + 8, x + col_w, y3 + bottom_h), CAPTIONS[key])
 
     # --- Footer caveats ---
     fy = H - m - footer_h
@@ -462,7 +465,7 @@ def build_html() -> Path:
     min-height: 0;
   }}
   .mid {{ grid-template-columns: 1fr 1fr; }}
-  .bottom {{ grid-template-columns: repeat(3, 1fr); }}
+  .bottom {{ grid-template-columns: repeat(4, 1fr); }}
   .card {{
     background: var(--panel);
     border: 1px solid var(--rule);
@@ -524,6 +527,10 @@ def build_html() -> Path:
     </div>
     <div class="bottom">
       <div class="card">
+        {fig("22_missing_engine_gap.png", "Missing-engine gap")}
+        {cap(CAPTIONS["22"])}
+      </div>
+      <div class="card">
         {fig("01_travel_time_accuracy.png", "Travel time accuracy")}
         {cap(CAPTIONS["01"])}
       </div>
@@ -576,13 +583,15 @@ PYTHONPATH=src .venv/bin/python scripts/build_project_infographic.py
 | Hero right | *(text)* | Question + pass marks + 2026 PASS |
 | Hero right, left | `20_engine_positions.png` | Where engines really were (`scripts/plot_engine_positions.py`) |
 | Hero right, right | `21_relocation_diagnosis.png` | Why Test A missed (`scripts/plot_relocation_diagnosis.py`) |
-| Mid left | `12_part2_three_models.png` | Three-model target gain |
+| Mid left | `12_part2_three_models.png` | Three-model target gain (+ bootstrap CIs) |
 | Mid right | `13_part2_no_borough_worse.png` | Every borough protected |
-| Bottom 1 | `01_travel_time_accuracy.png` | Method (MAE) |
-| Bottom 2 | `09_closure_2014.png` | 2014 reality check |
-| Bottom 3 | `14_project_significance.png` | Novelty / significance card |
+| Bottom 1 | `22_missing_engine_gap.png` | Recorded missing-engine gap (`scripts/plot_missing_engine_gap.py`) |
+| Bottom 2 | `01_travel_time_accuracy.png` | Method (MAE) |
+| Bottom 3 | `09_closure_2014.png` | 2014 reality check |
+| Bottom 4 | `14_project_significance.png` | Novelty / significance card |
 
-Part-1 exploratory figures (02–08, citywide Move-10) stay in the notebook / appendix pack — not on this board.
+Notebook / appendix (not on this board): figs 02–08, `23_test_c.png`, `24_beyond_average.png`, citywide Move-10.
+Claim checksum: `PYTHONPATH=src .venv/bin/python scripts/verify_isef_claims.py`
 """
 
 

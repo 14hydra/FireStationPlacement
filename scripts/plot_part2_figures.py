@@ -151,10 +151,17 @@ def fig_models() -> None:
         x = np.arange(3)
         bw = 0.26
         for k, (lay, lab, col) in enumerate(lays):
-            v = s[s["layout"] == lay].set_index("scorer").reindex([m for m, _ in MODELS])["d_target_s"].to_numpy()
-            bars = ax.bar(x + (k - 1) * bw, -v, bw - 0.03, color=col, label=lab, edgecolor=SURF, linewidth=2)
-            for b, val in zip(bars, -v):
-                ax.text(b.get_x() + b.get_width() / 2, val + 0.3, f"{val:.1f}", ha="center", va="bottom", fontsize=9, color=INK2)
+            q = s[s["layout"] == lay].set_index("scorer").reindex([m for m, _ in MODELS])
+            center = (-q["d_target_s"]).to_numpy(float)
+            # scores store signed Δ; bars show seconds faster. Bootstrap: target_lo ≤ Δ ≤ target_hi.
+            lo_fast = (-q["target_hi"]).to_numpy(float)
+            hi_fast = (-q["target_lo"]).to_numpy(float)
+            yerr = np.vstack([center - lo_fast, hi_fast - center])
+            xpos = x + (k - 1) * bw
+            bars = ax.bar(xpos, center, bw - 0.03, color=col, label=lab, edgecolor=SURF, linewidth=2,
+                          yerr=yerr, error_kw={"ecolor": INK, "elinewidth": 1.1, "capsize": 2.5, "capthick": 1.1})
+            for b, val, hi in zip(bars, center, hi_fast):
+                ax.text(b.get_x() + b.get_width() / 2, hi + 0.35, f"{val:.1f}", ha="center", va="bottom", fontsize=9, color=INK2)
         ax.axhline(10, color=INK, lw=1.2, ls=(0, (4, 3)))
         ax.text(2.45, 10.25, "pass mark: 10 s", ha="right", va="bottom", fontsize=9, color=INK)
         ax.set_xticks(x, [n for _, n in MODELS])
@@ -164,7 +171,9 @@ def fig_models() -> None:
     axes[0].set_ylabel("Seconds faster in the 5 target boroughs")
     axes[0].legend(frameon=False, loc="upper left", fontsize=9)
     fig.suptitle("Targeted moves help the slowest boroughs most, under every travel model", x=0.01, ha="left", color=INK, fontsize=14)
-    fig.tight_layout()
+    fig.text(0.99, 0.02, "Whiskers: 95% paired bootstrap CI on target-borough Δ (frozen scores).",
+             ha="right", va="bottom", fontsize=8, color=MUTED)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(FIN / "12_part2_three_models.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
 

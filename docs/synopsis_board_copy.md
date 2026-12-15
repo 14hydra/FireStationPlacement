@@ -44,10 +44,13 @@ On **13.2%** of 2024 calls the local station looks free and closer, but another 
 | Figure | Caption |
 |---|---|
 | `11_part2_map.png` | Main layout on 2026 calls (LightGBM): where first-engine times get faster or slower after 10 Rule B moves. |
-| `12_part2_three_models.png` | Target-borough gain under three travel models — 2025 background vs fixed 2026 test (PASS). |
+| `12_part2_three_models.png` | Target-borough gain under three travel models with 95% bootstrap CIs — 2025 vs fixed 2026 test (PASS). |
 | `13_part2_no_borough_worse.png` | Every London borough's 2026 change: targeted Move 10 protects all; citywide/planner do not under Kolesar. |
 | `20_engine_positions.png` | The log had engines at the wrong station during 2013–16 rebuilds. We found this from trip times; local news supports it. |
 | `21_relocation_diagnosis.png` | True locations cut Test A's error from 31.7 to 10.2 s per move. Test C (hidden move): predicted +71 s, recorded +89 s. |
+| `22_missing_engine_gap.png` | Recorded missing-local-engine gap: 13.2% of 2024 calls, +148 s — relocation alone cannot fix all of that. |
+| `23_test_c.png` | Test C (Old Kent Road unlogged move): FAILED 2 of 3 — right direction, size ~20% too small. |
+| `24_beyond_average.png` | Appendix: fewer over-6-minute calls in target boroughs under Rule B (not a pass mark). |
 | `01_travel_time_accuracy.png` | Method: street-learned travel time — placement MAE 45.5 s vs classic formula 53.8 s (not the headline claim). |
 | `09_closure_2014.png` | Reality check: 2014 station closures — learned dispatch corr 0.59 vs nearest 0.42. |
 | `14_project_significance.png` | What is new: promise-first PASS + recorded missing-engine gap + streets checked on a real closure. |

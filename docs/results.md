@@ -402,7 +402,8 @@ Figures: `validation/dispatch/rank_shares.png`, `reports/weekly_2026-10-19/5_dis
 ## 2b. Why the first engine does not come from the local station (recorded, no model)
 
 Source: `data/figures/validation/first_engine_gap/` (`scripts/first_engine_gap.py`; first look in
-`scripts/busy_engine_check.py`). Engine busy periods are replayed from the mobilisation records. Extra time compares
+`scripts/busy_engine_check.py`). Board figure: `data/figures/final/22_missing_engine_gap.png`
+(`scripts/plot_missing_engine_gap.py`). Engine busy periods are replayed from the mobilisation records. Extra time compares
 each group with calls where the local engine arrived first, in the same 500 m square and period of the day; 95 % ranges
 resample squares. "Limit" = share of calls x extra time: the most a perfect fix could recover, not an expected saving.
 
@@ -770,7 +771,8 @@ Limits:
 
 Prediction and pass marks: `docs/prediction_old_kent_road.md`, committed (67fc0c7) and pushed to GitHub before any attendance
 time in this area was looked at. Source: `scripts/okr_relocation_test.py`,
-`data/figures/validation/relocations/okr_test/result.json`. All code checks passed first (largest gap 0.046 s).
+`data/figures/validation/relocations/okr_test/result.json`. Board figure: `data/figures/final/23_test_c.png`
+(`scripts/plot_test_c.py`). All code checks passed first (largest gap 0.046 s).
 
 While Old Kent Road's engine worked from Deptford, its area (5 cells, 764 calls) was **89.2 s slower [76.6, 101.9]** than
 after it returned, relative to the rest of London. Primary model (LightGBM, busy engines): **+70.9 s**.
@@ -1216,6 +1218,8 @@ prediction (`docs/prediction_2026.md`).
 ### 5.8 Part 2 final test on 2026 (run once, 2026-11-05)
 
 Source: `scripts/final_test_2026.py`, `data/figures/placement/final_test_2026/` (result.json, scores.csv, boroughs.csv).
+Board figures: `12_part2_three_models.png` (includes 95% bootstrap CIs from `target_lo`/`target_hi`),
+`13_part2_no_borough_worse.png`. Claim checksum: `scripts/verify_isef_claims.py`.
 Prediction and pass marks fixed and committed first (`docs/prediction_2026.md`, commit c896434). Calls dated 1 January to
 31 July 2026 (80,710 calls, 10,992 in the target boroughs). Scoring as 5.6; only the calls counted changed.
 
@@ -1300,7 +1304,8 @@ k = 5 was the right pre-registered size — k = 3 and k = 7 miss that model by u
 ### 5.9 Beyond the average: calls over 6 minutes (exploratory, after Part 2, 2026-11-18)
 
 Asked for at the second eMentor meeting. Not a pass mark; nothing here changes 5.8. Source: `scripts/beyond_average.py`,
-`data/figures/placement/beyond_average/` (stats.csv, beyond_average.png). Same 2026 calls as 5.8 (1 January to 31 July).
+`data/figures/placement/beyond_average/` (stats.csv, beyond_average.png). Final pack copy:
+`data/figures/final/24_beyond_average.png` (`scripts/plot_beyond_average_final.py`). Same 2026 calls as 5.8 (1 January to 31 July).
 Each call's time after a change = its recorded first-engine time + the modelled change for its 0.9 km cell, so the "today"
 numbers are recorded and only the change is modelled. Check: the mean change reproduces 5.8 exactly (-13.7 / -16.1 / -13.0).
 

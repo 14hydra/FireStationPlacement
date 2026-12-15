@@ -102,7 +102,7 @@
     min-height: 0;
   }
   .mid { grid-template-columns: 1fr 1fr; }
-  .bottom { grid-template-columns: repeat(3, 1fr); }
+  .bottom { grid-template-columns: repeat(4, 1fr); }
   .card {
     background: var(--panel);
     border: 1px solid var(--rule);
@@ -155,7 +155,7 @@
     <div class="mid">
       <div class="card">
         <div class="fig"><img src="../final/12_part2_three_models.png" alt="Three models"></div>
-        <p class="cap">Target-borough gain under three travel models — 2025 background vs fixed 2026 test (PASS).</p>
+        <p class="cap">Target-borough gain under three travel models with 95% bootstrap CIs — 2025 vs fixed 2026 test (PASS).</p>
       </div>
       <div class="card">
         <div class="fig"><img src="../final/13_part2_no_borough_worse.png" alt="No borough worse"></div>
@@ -163,6 +163,10 @@
       </div>
     </div>
     <div class="bottom">
+      <div class="card">
+        <div class="fig"><img src="../final/22_missing_engine_gap.png" alt="Missing-engine gap"></div>
+        <p class="cap">Recorded missing-local-engine gap: 13.2% of 2024 calls, +148 s — relocation alone cannot fix all of that.</p>
+      </div>
       <div class="card">
         <div class="fig"><img src="../final/01_travel_time_accuracy.png" alt="Travel time accuracy"></div>
         <p class="cap">Method: street-learned travel time — placement MAE 45.5 s vs classic 53.8 s (not the headline).</p>

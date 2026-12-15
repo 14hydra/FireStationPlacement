@@ -27,10 +27,12 @@ PYTHONPATH=src .venv/bin/python scripts/build_project_infographic.py
 | Hero right | *(text)* | Question + pass marks + 2026 PASS |
 | Hero right, left | `20_engine_positions.png` | Where engines really were (`scripts/plot_engine_positions.py`) |
 | Hero right, right | `21_relocation_diagnosis.png` | Why Test A missed (`scripts/plot_relocation_diagnosis.py`) |
-| Mid left | `12_part2_three_models.png` | Three-model target gain |
+| Mid left | `12_part2_three_models.png` | Three-model target gain (+ bootstrap CIs) |
 | Mid right | `13_part2_no_borough_worse.png` | Every borough protected |
-| Bottom 1 | `01_travel_time_accuracy.png` | Method (MAE) |
-| Bottom 2 | `09_closure_2014.png` | 2014 reality check |
-| Bottom 3 | `14_project_significance.png` | Novelty / significance card |
+| Bottom 1 | `22_missing_engine_gap.png` | Recorded missing-engine gap (`scripts/plot_missing_engine_gap.py`) |
+| Bottom 2 | `01_travel_time_accuracy.png` | Method (MAE) |
+| Bottom 3 | `09_closure_2014.png` | 2014 reality check |
+| Bottom 4 | `14_project_significance.png` | Novelty / significance card |
 
-Part-1 exploratory figures (02–08, citywide Move-10) stay in the notebook / appendix pack — not on this board.
+Notebook / appendix (not on this board): figs 02–08, `23_test_c.png`, `24_beyond_average.png`, citywide Move-10.
+Claim checksum: `PYTHONPATH=src .venv/bin/python scripts/verify_isef_claims.py`
